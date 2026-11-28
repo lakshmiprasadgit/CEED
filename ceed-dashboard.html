@@ -419,7 +419,7 @@
             examDate: new Date('2027-01-17'),
             currentView: 'dashboard',
             today: new Date().toISOString().split('T')[0],
-            dataBase: "C:/Users/laksh/OneDrive/Desktop/CEED/Artifacts/data/"
+            dataBase: "data/"
         };
 
         const COLUMNS = ['To Do', 'In Progress', 'In Review', 'Completed'];
@@ -434,14 +434,15 @@
         async function loadData() {
             try {
                 const base = state.dataBase;
+                const getJSON = (f) => fetch(base + f).then(r => r.ok ? r.json() : null).catch(() => null);
                 const [d, w, n] = await Promise.all([
-                    window.cowork.callMcpTool("Read", { file_path: base + "daily.json" }),
-                    window.cowork.callMcpTool("Read", { file_path: base + "weekly.json" }),
-                    window.cowork.callMcpTool("Read", { file_path: base + "notes.json" })
+                    getJSON("daily.json"),
+                    getJSON("weekly.json"),
+                    getJSON("notes.json")
                 ]);
-                if (!d.isError) state.daily = JSON.parse(d.content[0].text);
-                if (!w.isError) state.weekly = JSON.parse(w.content[0].text);
-                if (!n.isError) state.notes = JSON.parse(n.content[0].text);
+                if (d) state.daily = d;
+                if (w) state.weekly = w;
+                if (n) state.notes = n;
 
                 // Normalize tasks
                 state.notes.tasks.forEach(t => {
@@ -849,7 +850,7 @@
                                 <span style="font-weight:600;">Numerical:</span> ${mtp.sectionI_Numerical.correct}/${mtp.sectionI_Numerical.attempted} correct · ${mtp.sectionI_Numerical.errors}
                             </div>
                         </div>` : ''
-                        : '<div style="color:var(--muted);font-size:0.88rem;">No activity logged — fresh start available.</div>'}
+                        ` : '<div style="color:var(--muted);font-size:0.88rem;">No activity logged — fresh start available.</div>'}
                     </div>`;
                 }).join('') || '<div class="card">No weekly reviews yet.</div>'}
             `;
@@ -1047,7 +1048,7 @@
         document.getElementById('overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeModal(); });
 
         // ============ INIT ============
-        loadData();
+        loadData().catch(e => console.error("loadData failed", e));
     </script>
 </body>
 </html>
