@@ -1,0 +1,34 @@
+{
+  "reflections": [
+    {
+      "weekStart": "2026-11-20",
+      "weekEnd": "2026-11-26",
+      "completedDays": 6,
+      "totalHours": 18.5,
+      "highlights": [
+        "Finally completed 2022 CEED Part A mock test under timed conditions",
+        "Identified weak areas: Numerical answer type (Q1-8), Multiple Select (Q9-18)",
+        "Strong performance confirmed in MCQ section"
+      ],
+      "unfinished": [
+        "Complete mock test analysis for 2020 and 2023 papers",
+        "Finalize color theory study notes",
+        "Practice surface counting until error-free"
+      ],
+      "reflection": "The mock test revealed that I need to shift from 'attempting what I can' to 'managing time perfectly'. My MCQ accuracy is solid, but I'm overthinking MSQs and making calculation errors on numerical questions. The key insight is that the exam rewards precision and speed together, not just knowledge.",
+      "focusAreas": [
+        "Complete analysis of 2020, 2021, 2023 CEED papers by Nov 30",
+        "Implement 2-pass MSQ strategy: eliminate wrong options first",
+        "Surface/edge counting daily drills - target 100% accuracy",
+        "Time boxing: max 90 sec MCQ, 2 min Numerical, 2.5 min MSQ"
+      ],
+      "mood": "determined",
+      "mockTestPerformance": {
+        "paper": "CEED 2022 Part A",
+        "sectionI_Numerical": {"attempted": 8, "correct": 3, "errors": "counting, time pressure"},
+        "sectionII_MSQ": {"attempted": 10, "correct": 4, "errors": "over/under-selection"},
+        "sectionIII_MCQ": {"attempted": 15, "correct": 12, "errors": "2-3 minor calculation"}
+      }
+    }
+  ]
+}

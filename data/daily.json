@@ -1,0 +1,74 @@
+{
+  "entries": [
+    {
+      "date": "2026-11-26",
+      "completed": true,
+      "studied": [
+        "CEED Part A mock test analysis - 2022 paper",
+        "Question categorization: Surface counting, edge counting, 3D visualization",
+        "MSQ over/under-selection patterns",
+        "Time allocation strategy for mock tests"
+      ],
+      "highlight": "Completed timed 60-minute mock test - attempted 25/40 questions, strong on MCQ, struggled with Numerical and MSQ sections",
+      "struggled": "Surface counting errors (Q1: got 26 instead of 27), edge counting errors (Q8: counted 17 instead of 14), MSQ over/under-selection leading to negative marking",
+      "questions": [
+        "How to improve accuracy on surface and edge counting questions?",
+        "Better strategies for MSQ - when to select all that apply?",
+        "How to maintain pace while ensuring correctness?"
+      ],
+      "tomorrowTasks": [
+        "Redo surface counting exercises - verify counts thrice",
+        "Practice MSQ with elimination strategy",
+        "Review CEED 2021 and 2023 papers for pattern recognition",
+        "Time discipline drill - max 2 min per MCQ, 2.5 min per Numerical"
+      ],
+      "mood": "focused",
+      "hoursSpent": 3.5,
+      "mockTest": {
+        "paper": "CEED 2022 Part A",
+        "attempted": 25,
+        "total": 40,
+        "score": "To be calculated",
+        "timeTaken": "60 minutes"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "completed": true,
+      "studied": [
+        "2 hours: Memory drawing of human figures (gesture, proportions, basic anatomy)",
+        "Real-world observation: Design & business decisions at DMart during shopping"
+      ],
+      "highlight": "Balanced focused study with real-world design observation - DMart's checkout flow and product placement revealed practical design decisions for mass-market retail",
+      "struggled": "Transitioning between abstract figure drawing and concrete commercial observation",
+      "observations": {
+        "designDecisions": [
+          "Checkout counter height optimized for both standing customers and wheelchair accessibility",
+          "Product placement strategy: high-turnover items at eye level, impulse items at checkout",
+          "Color coding system for product categories (red for discounts, yellow for premium)"
+        ],
+        "businessDecisions": [
+          "Bulk pricing model: larger packs = lower per-unit cost driving higher volume",
+          "Zone-based inventory: separate storage areas for different product categories",
+          "Family packing stations: designed for parents with children, includes child-safe zones"
+        ]
+      },
+      "questions": [
+        "How do retail design decisions translate to product design for everyday objects?",
+        "Can DMart's user-centric design principles inform CEED portfolio work?",
+        "How to capture observational insights into sketch-ready format quickly?"
+      ],
+      "tomorrowTasks": [
+        "Sketch DMart's checkout flow and product placement from memory",
+        "Apply 60-30-10 color theory to DMart's color coding decisions",
+        "Review surface/edge counting exercises (target: 10 problems, verify thrice)"
+      ],
+      "mood": "balanced",
+      "hoursSpent": 3.0,
+      "studyNotes": {
+        "figureDrawing": "Human figure gesture practice - working on fluidity and proportion accuracy",
+        "realWorldObservation": "Commercial design in retail context - user flow and decision architecture"
+      }
+    }
+  ]
+}

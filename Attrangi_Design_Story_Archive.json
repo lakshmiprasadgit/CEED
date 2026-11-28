@@ -1,0 +1,136 @@
+{
+  "archiveName": "Attrangi Design Story Recovery",
+  "created": "2026-11-28",
+  "description": "Raw documentation of Attrangi design decisions, disagreements, and outcomes for portfolio preparation",
+  "recoveryStatus": "in-progress",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Founder vs Designer: Did I actually design, or did I just have authority?",
+      "status": "documented",
+      "rawContent": "Authority gave ability to decide, but I created mechanism for decisions to be challenged. Founder tends to believe in possibilities, designer questions whether possibilities work. Presented ideas to broader team, accepted feedback, some rejected, development happened after feedback.",
+      "evidence": "To be recovered",
+      "decision": "To be recovered",
+      "outcome": "To be recovered",
+      "whatICouldNotAnswer": "Specific decision where this process manifested in concrete product change",
+      "followUpNeeded": "Identify one concrete instance where team feedback changed a design direction"
+    },
+    {
+      "id": "q2",
+      "question": "Caregiver access / privacy / control",
+      "status": "partially-documented",
+      "rawContent": "Phase 1: wellness/companion product. Phase 2: caregiver expansion. Proposed Google Family Link style relationship-based cross-device model. Team leaned toward single-device model. Concerns: privacy, access control, data ownership, accessibility, scalability. Did not have fully resolved outcome - hoping proposed direction would be shipped.",
+      "evidence": "To be recovered",
+      "decision": "Decision not yet shipped/validated",
+      "outcome": "Unresolved - still being validated",
+      "whatICouldNotAnswer": "What happened after disagreement? Who made final call? Was it built? Was it tested? What happened afterward?",
+      "followUpNeeded": "Track current status of caregiver feature, identify if decision was implemented"
+    },
+    {
+      "id": "q3",
+      "question": "What decisions did you deliberately reject?",
+      "status": "candidates-identified",
+      "rawContent": "Not positioning as therapy replacement (framed around continuity/support). Focused on 18+. Not marketing 'memory' unless actually built. Avoided crisis workflow claims not built. Avoided unvalidated expansion assumptions.",
+      "evidence": "To be verified",
+      "decision": "Multiple scope decisions identified",
+      "outcome": "To be mapped to actual product changes",
+      "whatICouldNotAnswer": "Complete chain for each cut: Option A/B/C → evidence → trade-off → rejected → why → consequence",
+      "followUpNeeded": "Map each rejected decision to specific product changes that occurred"
+    },
+    {
+      "id": "q4",
+      "question": "Curiosity - What can you prove?",
+      "status": "incomplete",
+      "rawContent": "Described curiosity as 'finding what doesn't work leads to what works'. Initial answer but not yet connected to concrete accomplishments.",
+      "evidence": "To be recovered",
+      "decision": "To be identified",
+      "outcome": "To be demonstrated",
+      "whatICouldNotAnswer": "Concrete example where curiosity led to actual design/product change",
+      "followUpNeeded": "Map curiosity-driven inquiry to specific design decisions"
+    },
+    {
+      "id": "q5",
+      "question": "Taking responsibility beyond your role",
+      "status": "partial-story",
+      "rawContent": "College example: noticed clubs weren't representing institute well → became curious about online visibility/credibility → got involved in branding, posters, reels, advertisements, institute communication. Pattern: participate → notice gap → ask bigger question → take ownership.",
+      "evidence": "To be verified",
+      "decision": "To be mapped",
+      "outcome": "Not clearly defined: 'better' according to whom? Measured how? What changed?",
+      "whatICouldNotAnswer": "Clear before/after metrics proving the intervention worked",
+      "followUpNeeded": "Define success metrics, track actual impact of branding interventions"
+    },
+    {
+      "id": "q6",
+      "question": "What can you prove? - Design → behaviour → outcome",
+      "status": "concept-understanding",
+      "rawContent": "Discussed understanding metrics, identifying gaps, improving discovery, measuring variables. Recognized production metrics (time to create) aren't product outcomes. Need: Design intervention → user behaviour → product/business outcome.",
+      "evidence": "To be connected",
+      "decision": "To be mapped to actual Attrangi examples",
+      "outcome": "To be established",
+      "whatICouldNotAnswer": "Concrete example connecting design decision to measurable user/business outcome",
+      "followUpNeeded": "Find 2-3 Attrangi design decisions with clear outcome metrics"
+    },
+    {
+      "id": "q7",
+      "question": "What is your strongest Attrangi design decision?",
+      "status": "pending",
+      "rawContent": "Not yet extracted - need to identify decision YOU personally made that materially changed the product",
+      "evidence": "To be recovered through questioning",
+      "decision": "To be identified",
+      "outcome": "To be documented",
+      "whatICouldNotAnswer": "Currently unknown - highest priority to recover",
+      "followUpNeeded": "Interview-style questioning to extract definitive decision + impact"
+    },
+    {
+      "id": "q8",
+      "question": "What is one decision where you were wrong?",
+      "status": "pending",
+      "rawContent": "Need: I believed X → evidence showed Y → I changed my mind. Looking for assumption failure story.",
+      "evidence": "To be recovered",
+      "decision": "To be identified",
+      "outcome": "To be documented",
+      "whatICouldNotAnswer": "Not yet extracted - potential gold story",
+      "followUpNeeded": "Probe for specific assumption that failed, how discovered, how adapted"
+    },
+    {
+      "id": "q9",
+      "question": "What did users change your mind about?",
+      "status": "pending",
+      "rawContent": "Have research but need clean story: Before research believed X. After talking to users changed Y.",
+      "evidence": "Research data to be mapped",
+      "decision": "To be extracted",
+      "outcome": "To be traced",
+      "whatICouldNotAnswer": "Specific mapping of research findings to design changes",
+      "followUpNeeded": "Review research instruments, interview notes, map to design changes"
+    },
+    {
+      "id": "q10",
+      "question": "What failed? - Specific design/product assumption",
+      "status": "pending",
+      "rawContent": "Looking for: We believed X → users did Y → discovered mismatch → changed direction. Not generic 'startup failed'.",
+      "evidence": "To be recovered from research + development records",
+      "decision": "To be identified",
+      "outcome": "To be documented",
+      "whatICouldNotAnswer": "Specific assumption failure story with evidence chain",
+      "followUpNeeded": "Critical for portfolio - this is a strong designer story"
+    },
+    {
+      "id": "q11",
+      "question": "What was your hardest trade-off?",
+      "status": "pending",
+      "rawContent": "Potential candidates: user need vs privacy, feature richness vs trust, ambition vs evidence, founder vision vs user reality, speed vs quality, scalability vs simplicity",
+      "evidence": "To be identified",
+      "decision": "To be mapped",
+      "outcome": "To be traced",
+      "whatICoodNotAnswer": "Not yet identified - highest impact story potential",
+      "followUpNeeded": "Rank trade-offs by impact, recover specific evidence"
+    }
+  ],
+  "nextSteps": [
+    "Begin recovering q7 (strongest design decision) through detailed questioning",
+    "Review research instruments and interview data",
+    "Map design decisions to actual product outcomes",
+    "Identify evidence markers for each key story",
+    "Create final portfolio narrative after full evidence recovery"
+  ]
+}
