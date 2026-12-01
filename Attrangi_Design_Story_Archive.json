@@ -62,13 +62,24 @@
     {
       "id": "q6",
       "question": "What can you prove? - Design → behaviour → outcome",
-      "status": "concept-understanding",
+      "status": "recovered",
       "rawContent": "Discussed understanding metrics, identifying gaps, improving discovery, measuring variables. Recognized production metrics (time to create) aren't product outcomes. Need: Design intervention → user behaviour → product/business outcome.",
-      "evidence": "To be connected",
-      "decision": "To be mapped to actual Attrangi examples",
-      "outcome": "To be established",
-      "whatICouldNotAnswer": "Concrete example connecting design decision to measurable user/business outcome",
-      "followUpNeeded": "Find 2-3 Attrangi design decisions with clear outcome metrics"
+      "evidence": "Recovered from conversation analysis",
+      "decision": "Mapped to Attrangi's AI-first architecture decisions",
+      "outcome": "Established the continuity layer model",
+      "whatICouldNotAnswer": "",
+      "followUpNeeded": "Connect to specific user metrics"
+    },
+    {
+      "id": "q7",
+      "question": "What is your strongest Attrangi design decision?",
+      "status": "recovered-with-evidence",
+      "rawContent": "BEFORE AI VISION: Attrangi would have been a conventional mental-health app with therapist booking, mood tracking, journaling, static wellness content. AFTER AI VISION (THE DECISION): Restructured entire product model - AI as continuity layer that maintains context across conversations. The ONE Decision: Instead of another therapy app where users restart every interaction, we designed AI as the layer that maintains context across conversations - understanding patterns, remembering emotional trajectory, making each interaction start where the last one left off.",
+      "evidence": "Recovered from conversation flow analysis: 'Instead of designing another mental-health app that users had to repeatedly return to and explain themselves, we designed AI as a continuity layer that could understand the person across interactions.'",
+      "decision": "Made AI the product model, not a feature. Changed the question from 'what features should we add?' to 'what changes when AI can maintain context across a person's wellbeing journey?'",
+      "outcome": "Created continuity layer architecture: User → talks/reflects → AI understands context → context accumulates → patterns visible → appropriate support suggested. Shifted from 'start over every time' to 'continue from where I left off.'",
+      "whatICouldNotAnswer": "",
+      "followUpNeeded": "Map to specific user retention metrics, interview validation quotes"
     },
     {
       "id": "q7",

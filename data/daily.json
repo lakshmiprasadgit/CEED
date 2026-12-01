@@ -69,6 +69,121 @@
         "figureDrawing": "Human figure gesture practice - working on fluidity and proportion accuracy",
         "realWorldObservation": "Commercial design in retail context - user flow and decision architecture"
       }
+    },
+    {
+      "date": "2026-11-28",
+      "completed": false,
+      "studied": [
+        "Portfolio presentation preparation - selecting and organizing previous work",
+        "CEED portfolio structure optimization",
+        "Design narrative flow creation"
+      ],
+      "highlight": "Starting 1-hour focused session on portfolio presentation at 3 PM",
+      "activeTasks": [
+        "Review Hey Attrangi case study for portfolio fit",
+        "Select 4-5 strongest projects for CEED showcase",
+        "Create design narrative arc from student to product designer"
+      ],
+      "questions": [
+        "Which project demonstrates my AI-native design thinking best?",
+        "How to articulate design decisions under constraints?",
+        "What story thread connects all my projects?"
+      ],
+      "focusGoal": "Complete 1 hour of structured portfolio work - select projects, create narrative flow, identify 3 key case studies to showcase",
+      "mood": "determined to focus",
+      "hoursSpent": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "completed": false,
+      "studied": [
+        "Observational sketching at Ankapalli Central Park - nature and human design patterns",
+        "Created observation checklist for timed drawing practice",
+        "Portfolio preparation - reviewed structure and narrative flow",
+        "Timed MCQ test: 45 questions in 30-35 minutes (passenger flow / transport design questions)",
+        "Application deadline prep: Research NID Redline application requirements"
+      ],
+      "highlight": "Balanced field observation (park sketching), portfolio work, and timed practice. Created checklist for improving observational drawing speed.",
+      "struggled": "Could not sketch in the park due to some constraint - need to identify what's blocking creative expression in public spaces",
+      "observations": {
+        "parkInsights": [
+          "Natural flow patterns - how paths, seating, and entrances guide movement",
+          "Human behavior zones - where people linger vs pass through",
+          "Integration of built environment with natural elements",
+          "Accessibility considerations in public design"
+        ],
+        "checklistCreated": [
+          "Basic shape identification (circles, squares, triangles)",
+          "Proportion reference points for human figures",
+          "Background detail vs foreground focus balance",
+          "30-second gesture sketch habit",
+          "Line quality for depth and value"
+        ]
+      },
+      "performance": {
+        "timedTest": {
+          "questions": 45,
+          "timeMinutes": 35,
+          "timePerQuestionSeconds": 47,
+          "strength": "Passage-based questions - understood context quickly",
+          "nextFocus": "Speed drills to get under 30 seconds per question"
+        }
+      },
+      "applicationPrep": {
+        "deadline": "December 2026 - NID M.Des Redline cycle",
+        "remainingTime": "22 days",
+        "tasks": [
+          "Finalize 3 portfolio case studies",
+          "Write design philosophy statement",
+          "Prepare research summary for Interview Documentation - YUVA Val.pdf",
+          "Create application-specific portfolio section"
+        ]
+      },
+      "todayFocus": "Work on Attrangi AI design decision story for portfolio narrative - the continuity layer concept",
+      "mood": "productive but deadline-aware",
+      "hoursSpent": 4.0
+    },
+    {
+      "date": "2026-12-01",
+      "completed": false,
+      "studied": [
+        "Live sketching at Kirana shop near grandmother's house - observational design work",
+        "Logo design study - analyzing patterns in popular brand logos",
+        "Amazon KDP book design & publishing exploration as practice project"
+      ],
+      "highlight": "Completed live sketch despite light fever. Discovered potential business opportunity: KDP book design for bestseller potential. Balancing health rest with creative practice.",
+      "struggled": "Working while unwell - fever limited energy but sketching helped focus. Uncertain about KDP business viability but seeing it as both practice and potential income.",
+      "observations": {
+        "kiranaShopInsights": [
+          "Compact, hyper-localized product organization - maximum utility in minimum space",
+          "Price point psychology - small denomination flexibility for diverse customers",
+          "Social commerce integration - word-of-mouth as primary marketing",
+          "Multi-generational customer base serving same neighborhood for decades"
+        ],
+        "logoPatterns": [
+          "Cultural symbolism in brand marks - local relevance",
+          "Shape language: triangles for energy, circles for completeness, squares for stability",
+          "Color psychology in small retail: red for urgency/promotions, blue for trust, yellow for attention"
+        ]
+      },
+      "businessOpportunity": {
+        "kdpPotential": "Amazon KDP book design - could produce bestsellers if I have the taste and skills",
+        "testingApproach": "Treat as practice first - low risk experimentation with design-business crossover",
+        "motivation": "Driving question: Do I have what it takes to build businesses with good taste and skills?"
+      },
+      "questions": [
+        "What would a Kirana shop's brand identity need to communicate?",
+        "How can KDP book design validate market demand for my skills?",
+        "What's the minimum viable experiment to test KDP business model?"
+      ],
+      "tomorrowTasks": [
+        "Complete remaining surface counting drills (10 problems, verify thrice)",
+        "Analyze 3 more Kirana shop competitors for brand observation",
+        "Create KDP book cover mockup - test the business idea with minimum effort",
+        "Continue Attrangi AI narrative development for portfolio"
+      ],
+      "mood": "curious and entrepreneurial",
+      "hoursSpent": 3.5
     }
   ]
 }

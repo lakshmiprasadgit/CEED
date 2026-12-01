@@ -107,5 +107,31 @@
       "nextTrigger": "2026-12-03",
       "completed": false
     }
+  ],
+  "businessExperiments": [
+    {
+      "id": "b1",
+      "title": "KDP Book Cover Design Experiment",
+      "description": "Create minimum viable book cover mockup for KDP - test business viability while practicing design skills",
+      "status": "Started",
+      "nextSteps": [
+        "Research top 10 bestsellers in design/creative category",
+        "Analyze their cover design patterns",
+        "Create 3 cover concepts using logo pattern insights",
+        "Publish 1 test book on KDP with minimal content"
+      ],
+      "insights": "Kirana shop observation revealed compact, hyper-localized product organization - same principle applies to book design: maximum utility in minimum space"
+    },
+    {
+      "id": "b2",
+      "title": "Logo Pattern Analysis",
+      "description": "Studying cultural symbolism in brand marks - triangles for energy, circles for completeness, squares for stability",
+      "status": "In Progress",
+      "nextSteps": [
+        "Analyze 3 more Kirana shop competitors",
+        "Document shape-color psychology in local retail",
+        "Apply findings to KDP book cover design"
+      ]
+    }
   ]
 }

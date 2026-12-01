@@ -29,6 +29,36 @@
         "sectionII_MSQ": {"attempted": 10, "correct": 4, "errors": "over/under-selection"},
         "sectionIII_MCQ": {"attempted": 15, "correct": 12, "errors": "2-3 minor calculation"}
       }
+    },
+    {
+      "weekStart": "2026-11-27",
+      "weekEnd": "2026-12-03",
+      "completedDays": 1,
+      "totalHours": 9.5,
+      "highlights": [
+        "Observational sketching at Ankapalli Park revealed natural flow patterns",
+        "Kirana shop live sketching despite light fever",
+        "Logo pattern analysis identified cultural symbolism in brand marks",
+        "Discovered KDP book design micro-business opportunity"
+      ],
+      "unfinished": [
+        "Complete mock test analysis for 2020 and 2023 papers",
+        "Finalize color theory study notes",
+        "Practice surface counting until error-free",
+        "Complete KDP book cover mockup experiment"
+      ],
+      "reflection": "Found an entrepreneurial opportunity in KDP book design while sketching at a Kirana shop. The intersection of health, creativity, and business experimentation is energizing. Balancing practice with potential income creation - the 'practice or profit' tension is motivating rather than paralyzing.",
+      "focusAreas": [
+        "Complete surface/edge counting drills (10 problems, verify thrice)",
+        "Analyze 3 more Kirana shop competitors for brand observation",
+        "Create KDP book cover mockup - minimum viable experiment",
+        "Continue Attrangi AI narrative development for portfolio"
+      ],
+      "mood": "curious and entrepreneurial",
+      "businessOpportunity": {
+        "kdpExperiment": "Treat as practice first - low risk experimentation with design-business crossover",
+        "motivation": "Driving question: Do I have what it takes to build businesses with good taste and skills?"
+      }
     }
   ]
 }
