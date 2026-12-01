@@ -8,6 +8,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        @font-face {
+            font-family: 'Architects Daughter';
+            src: url('fonts/interesting-reads.font.Woblo.architects_daughter.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Caveat';
+            src: url('fonts/interesting-reads.font.Woblo.caveat.woff2') format('woff2');
+        }
         :root {
             color-scheme: light;
             --ink: #17171a;
@@ -31,6 +39,8 @@
 
             --font-body: 'Inter', system-ui, sans-serif;
             --font-display: 'Archivo', 'Space Grotesk', sans-serif;
+            --font-hand: 'Caveat', cursive;
+            --font-arch: 'Architects Daughter', cursive;
 
             --sp-xs: 4px; --sp-sm: 8px; --sp-md: 16px; --sp-lg: 24px; --sp-xl: 40px;
             --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-xl: 24px;
@@ -327,8 +337,8 @@
         .tl-status { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-top: 2px; }
 
         /* ---------- Weekly / journal blocks ---------- */
-        .entry-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-lg); margin-bottom: var(--sp-md); }
-        .entry-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-md); padding-bottom: var(--sp-md); border-bottom: 1px solid var(--line); }
+        .entry-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-lg); margin-bottom: var(--sp-md); font-family: var(--font-hand); }
+        .entry-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-md); padding-bottom: var(--sp-md); border-bottom: 1px solid var(--line); font-family: var(--font-body); }
         .entry-date { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
         .entry-badge { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ceed-red); }
         .entry-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-lg); }
