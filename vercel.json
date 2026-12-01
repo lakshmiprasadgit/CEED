@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "routes": [
+    { "src": "/data/(.*)", "headers": { "cache-control": "s-maxage=3600, stale-while-revalidate=59" } },
+    { "src": "/(.*)", "dest": "/ceed-dashboard.html" }
+  ]
+}
