@@ -1,0 +1,52 @@
+{
+  "examDate": "2027-01-17",
+  "deadlines": [
+    { "title": "All mock tests complete", "date": "2026-12-10" },
+    { "title": "NID Redline application", "date": "2026-12-20" },
+    { "title": "CEED 2027 Exam", "date": "2027-01-17" }
+  ],
+  "tasks": [
+    { "id": "t1", "title": "Redo surface counting exercises - verify counts thrice", "dueDate": "2026-11-27", "category": "Accuracy", "done": false },
+    { "id": "t2", "title": "Practice MSQ with elimination strategy", "dueDate": "2026-11-28", "category": "Strategy", "done": false },
+    { "id": "t3", "title": "Complete analysis of 2020, 2021, 2023 CEED papers", "dueDate": "2026-11-30", "category": "Analysis", "done": false },
+    { "id": "t4", "title": "Time discipline drill - max 2 min per MCQ", "dueDate": "2026-11-27", "category": "Strategy", "done": false },
+    { "id": "t5", "title": "Run mock test weekly - analyze errors", "dueDate": "2026-12-03", "category": "Mock Tests", "done": false },
+    { "id": "t6", "title": "Analyze wrong answers from mocks 1 and 2 by topic", "dueDate": "2026-12-06", "category": "Analysis", "done": false },
+    { "id": "t7", "title": "Start third mock test", "dueDate": "2026-12-10", "category": "Mock Tests", "done": false },
+    { "id": "t8", "title": "Create KDP book cover mockup", "dueDate": "2026-12-12", "category": "Practice", "done": false },
+    { "id": "t9", "title": "Finalize 3 portfolio case studies", "dueDate": "2026-12-20", "category": "Portfolio", "done": false }
+  ],
+  "mockTests": [
+    { "date": "2026-11-26", "paper": "CEED 2022 Part A", "score": null, "maxScore": null, "attempted": 25, "total": 40, "notes": "Strong on MCQ, struggled with Numerical and MSQ" },
+    { "date": "2026-12-04", "paper": "UCEED 2021", "score": 87.17, "maxScore": 240, "percentile": 52, "attempted": 43, "total": 68, "accuracy": 67, "notes": "Analytical trap wastes time; MSQ rewards visual pattern recognition" },
+    { "date": "2026-12-04", "paper": "UCEED 2023", "score": 82.16, "maxScore": 240, "percentile": 43, "attempted": 51, "total": 68, "accuracy": 53, "notes": "NAT time bleed: 58m for 14 questions, only +8 marks" }
+  ],
+  "journal": [
+    { "date": "2026-11-26", "hours": 3.5, "mood": "focused", "highlight": "Completed timed 60-minute mock test - strong on MCQ, struggled with Numerical and MSQ sections", "studied": ["2022 paper analysis", "Question categorization", "MSQ patterns", "Time allocation"] },
+    { "date": "2026-11-27", "hours": 3.0, "mood": "balanced", "highlight": "DMart checkout flow and product placement revealed practical design decisions for mass-market retail", "studied": ["Memory drawing - human figures", "DMart observation"] },
+    { "date": "2026-11-29", "hours": 4.0, "mood": "productive", "highlight": "Park sketching + timed MCQ practice (45 questions in 35 min). Created observation checklist.", "studied": ["Park observational sketching", "Timed MCQ test", "NID application research"] },
+    { "date": "2026-12-01", "hours": 3.5, "mood": "curious", "highlight": "Live sketch at Kirana shop despite fever. Discovered KDP book design opportunity.", "studied": ["Kirana shop sketching", "Logo pattern analysis", "KDP exploration"] },
+    { "date": "2026-12-03", "hours": 3.0, "mood": "creative", "highlight": "Product sketching, beach photography, poster design - integrated three mediums", "studied": ["Product sketching", "Beach photography", "Poster design"] }
+  ],
+  "weekly": [
+    { "weekStart": "2026-11-20", "weekEnd": "2026-11-26", "days": 6, "hours": 18.5, "reflection": "The exam rewards precision and speed together, not just knowledge. Shift from 'attempting what I can' to 'managing time perfectly'.", "focus": ["2-pass MSQ strategy", "Surface/edge counting drills", "Time boxing: 90s MCQ, 2min Numerical"] },
+    { "weekStart": "2026-11-27", "weekEnd": "2026-12-03", "days": 1, "hours": 9.5, "reflection": "Part A is primarily observational - the analytical reflex wastes time. Balancing practice with potential income creation is motivating.", "focus": ["Third mock test by Dec 10", "Reduce wrong-answer time", "KDP cover mockup experiment"] },
+    { "weekStart": "2026-12-04", "weekEnd": "2026-12-10", "days": 2, "hours": 9.5, "reflection": "Two UCEED mocks same day despite cold. Consistent pattern: observational questions over analytical. NAT section bleeds time.", "focus": ["Third mock test", "Cut wrong-answer time", "Stamina building"] }
+  ],
+  "milestones": [
+    { "id": "m1", "title": "First mock test", "date": "2026-11-26", "status": "done" },
+    { "id": "m2", "title": "3 mock tests analyzed", "date": "2026-12-15", "status": "active" },
+    { "id": "m3", "title": "CEED 2027 Exam", "date": "2027-01-17", "status": "pending" }
+  ],
+  "academic": {
+    "cgpa": 7.89,
+    "recentSgpa": [8.28, 9.27, 9.67],
+    "trajectory": "Recovery arc: 6.8-7.0 early, Sem IV dip, then 8.28 → 9.27 → 9.67. Last 12 courses mostly A-/A."
+  },
+  "insights": [
+    "Part A is 80%+ observational - the 'analytical trap' wastes time",
+    "MSQ rewards pure visual pattern recognition over calculation",
+    "NAT time bleed: 58m for 14 questions with only +8 marks gained",
+    "Attempted more on Mock 2 (51 vs 43) - stamina improving"
+  ]
+}

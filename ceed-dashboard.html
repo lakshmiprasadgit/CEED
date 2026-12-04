@@ -3,1275 +3,221 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CEED 2027 · Design Command Center</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>CEED 2027</title>
     <style>
-        @font-face {
-            font-family: 'Architects Daughter';
-            src: url('fonts/interesting-reads.font.Woblo.architects_daughter.woff2') format('woff2');
-        }
         @font-face {
             font-family: 'Caveat';
             src: url('fonts/interesting-reads.font.Woblo.caveat.woff2') format('woff2');
         }
         :root {
-            color-scheme: light;
             --ink: #17171a;
-            --ink-soft: #3a3a40;
-            --ceed-red: #e2231a;
-            --ceed-blue: #2f6fd0;
-            --paper: #f6f5f2;
-            --paper-2: #ecebe6;
-            --white: #ffffff;
-            --muted: #8a8a90;
-            --line: #e3e1da;
-
-            --col-todo: #f4e4f7;
-            --col-todo-edge: #e7c9ee;
-            --col-progress: #f7e6d3;
-            --col-progress-edge: #efd2b6;
-            --col-review: #d8ecf7;
-            --col-review-edge: #bcdff0;
-            --col-done: #e5dcf7;
-            --col-done-edge: #d3c5f0;
-
-            --font-body: 'Inter', system-ui, sans-serif;
-            --font-display: 'Archivo', 'Space Grotesk', sans-serif;
-            --font-hand: 'Caveat', cursive;
-            --font-arch: 'Architects Daughter', cursive;
-
-            --sp-xs: 4px; --sp-sm: 8px; --sp-md: 16px; --sp-lg: 24px; --sp-xl: 40px;
-            --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-xl: 24px;
+            --soft: #55555c;
+            --red: #e2231a;
+            --paper: #fafaf8;
+            --card: #ffffff;
+            --line: #e8e6e0;
+            --muted: #9a9aa0;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
         body {
-            font-family: var(--font-body);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
             background: var(--paper);
             color: var(--ink);
-            line-height: 1.55;
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
         }
-        ::selection { background: var(--ceed-red); color: #fff; }
+        .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
 
-        /* ---------- Layout ---------- */
-        .layout { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+        header { margin-bottom: 56px; }
+        .brand { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.3em; color: var(--red); }
+        h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 8px; }
+        .sub { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
 
-        aside {
-            background: var(--ink);
-            color: #fff;
-            padding: var(--sp-lg) var(--sp-md);
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            z-index: 20;
-            border-top-right-radius: var(--r-xl);
-            border-bottom-right-radius: var(--r-xl);
+        nav { display: flex; gap: 4px; margin-bottom: 48px; border-bottom: 1px solid var(--line); }
+        nav button {
+            background: none; border: none; cursor: pointer;
+            font: inherit; font-size: 0.9rem; font-weight: 500;
+            color: var(--muted); padding: 10px 14px; margin-bottom: -1px;
+            border-bottom: 2px solid transparent;
         }
+        nav button:hover { color: var(--ink); }
+        nav button.on { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
 
-        main { padding: var(--sp-xl); width: 100%; max-width: 1320px; margin: 0 auto; }
-
-        /* ---------- CEED Logo ---------- */
-        .brand { margin-bottom: var(--sp-xl); }
-        .brand-lockup { display: flex; flex-direction: column; line-height: 0.86; user-select: none; }
-        .brand-ceed {
-            font-family: var(--font-display);
-            font-weight: 900;
-            font-size: 2rem;
-            letter-spacing: -0.03em;
-            color: #fff;
-        }
-        .brand-year {
-            font-family: var(--font-display);
-            font-weight: 800;
-            font-size: 2.35rem;
-            letter-spacing: -0.02em;
-            color: var(--ceed-red);
-            display: flex;
-            align-items: center;
-            gap: 2px;
-        }
-        .brand-arrow { color: var(--ceed-blue); font-weight: 900; font-size: 2.35rem; }
-        .brand-sub {
-            margin-top: var(--sp-md);
-            font-size: 0.62rem;
-            text-transform: uppercase;
-            letter-spacing: 0.28em;
-            color: #7d7d85;
-        }
-
-        /* ---------- Nav ---------- */
-        nav ul { list-style: none; }
-        nav li { margin-bottom: 2px; }
-        nav a {
-            display: flex; align-items: center; gap: 10px;
-            text-decoration: none;
-            color: #9b9ba3;
-            font-weight: 500;
-            font-size: 0.85rem;
-            padding: 10px 12px;
-            border-radius: var(--r-sm);
-            transition: all 0.18s ease;
-            position: relative;
-        }
-        nav a:hover { color: #fff; background: rgba(255,255,255,0.06); }
-        nav a.active { color: #fff; background: rgba(255,255,255,0.09); }
-        nav a.active::before {
-            content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-            width: 3px; height: 16px; background: var(--ceed-red); border-radius: 2px;
-        }
-        .nav-ico { width: 16px; text-align: center; opacity: 0.85; font-size: 0.9rem; }
-
-        .aside-foot { margin-top: auto; padding-top: var(--sp-lg); border-top: 1px solid rgba(255,255,255,0.08); }
-        .aside-foot .k { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; color: #6f6f77; }
-        .aside-foot .v { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-top: 4px; }
-        .aside-foot .d { font-family: var(--font-display); font-weight: 800; color: var(--ceed-red); font-size: 1.1rem; }
-
-        /* ---------- View header ---------- */
-        .view-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--sp-xl); flex-wrap: wrap; gap: var(--sp-md); }
-        .eyebrow { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-        .page-title { font-family: var(--font-display); font-weight: 800; font-size: 2.1rem; text-transform: uppercase; line-height: 1.05; }
-
-        /* ---------- Countdown hero ---------- */
-        .countdown-hero { display: flex; align-items: flex-end; gap: var(--sp-xl); flex-wrap: wrap; }
-        .countdown-value {
-            font-family: var(--font-display);
-            font-weight: 900;
-            font-size: 6rem;
-            line-height: 0.82;
-            letter-spacing: -0.04em;
-            color: var(--ink);
-        }
-        .countdown-value .u { font-size: 1.1rem; font-weight: 700; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
-        .countdown-meta { padding-bottom: 8px; }
-        .countdown-meta .exam { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
-        .countdown-meta .rule { width: 54px; height: 3px; background: var(--ceed-red); margin: 10px 0; }
-        .countdown-meta .note { font-size: 0.82rem; color: var(--muted); max-width: 260px; }
-
-        /* ---------- Stat cards ---------- */
-        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-md); margin-bottom: var(--sp-xl); }
-        .stat-card {
-            background: var(--white);
+        .card {
+            background: var(--card);
             border: 1px solid var(--line);
-            padding: 20px;
-            border-radius: var(--r-md);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
         }
-        .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
-        .stat-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
-        .stat-value { font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 1; }
-        .stat-value small { font-size: 1rem; color: var(--muted); font-weight: 600; }
-        .stat-progress { height: 3px; background: var(--paper-2); width: 100%; margin-top: 14px; border-radius: 2px; overflow: hidden; }
-        .stat-progress-fill { height: 100%; background: var(--ceed-red); border-radius: 2px; transition: width 1s cubic-bezier(0.65,0,0.35,1); }
-        .stat-progress-fill.blue { background: var(--ceed-blue); }
+        .lbl { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 10px; }
 
-        /* ---------- Today panel ---------- */
-        .today-panel {
-            background: var(--white);
-            border: 1px solid var(--line);
-            border-radius: var(--r-lg);
-            padding: var(--sp-lg) var(--sp-xl);
-            margin-bottom: var(--sp-xl);
-        }
-        .today-panel .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-lg); }
-        .today-panel .head .t { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
-        .today-panel .head .t .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ceed-red); animation: pulse 2s infinite; }
-        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
-        .today-panel .head .date { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
-        .today-body { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--sp-xl); }
+        /* Tasks */
+        .task { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
+        .task:hover .t { color: var(--red); }
+        .chk { width: 18px; height: 18px; min-width: 18px; border: 1.5px solid var(--soft); border-radius: 5px; margin-top: 3px; position: relative; }
+        .task.done .chk { background: var(--ink); border-color: var(--ink); }
+        .task.done .chk::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; }
+        .t { font-size: 0.95rem; }
+        .task.done .t { text-decoration: line-through; color: var(--muted); }
+        .meta { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
 
-        .task-row { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-        .task-row:last-child { border-bottom: none; }
-        .chk {
-            width: 20px; height: 20px; min-width: 20px; border: 1.5px solid var(--ink-soft); border-radius: 5px;
-            cursor: pointer; margin-top: 2px; position: relative; transition: all 0.15s ease;
-        }
-        .chk:hover { border-color: var(--ceed-red); }
-        .chk.checked { background: var(--ink); border-color: var(--ink); }
-        .chk.checked::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; }
-        .task-title { font-size: 0.98rem; font-weight: 500; }
-        .task-title.done { text-decoration: line-through; color: var(--muted); }
-        .task-sub { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+        /* Journal */
+        .entry { margin-bottom: 28px; }
+        .entry .date { font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: baseline; }
+        .entry .date span { font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+        .entry .hl { font-family: 'Caveat', cursive; font-size: 1.5rem; line-height: 1.3; color: var(--ink); margin: 6px 0 4px; }
+        .entry .studied { font-size: 0.85rem; color: var(--soft); }
 
-        .highlight-box { border-left: 3px solid var(--ceed-red); padding-left: var(--sp-md); }
-        .highlight-box .lbl { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
-        .highlight-box .txt { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.02rem; color: var(--ink-soft); line-height: 1.4; }
+        /* Mocks */
+        .mock { padding: 14px 0; border-top: 1px solid var(--line); }
+        .mock:first-child { border-top: none; padding-top: 0; }
+        .mock .head { display: flex; justify-content: space-between; align-items: baseline; }
+        .mock .paper { font-weight: 700; font-size: 0.95rem; }
+        .mock .score { font-weight: 800; font-size: 1.2rem; }
+        .mock .score small { font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+        .mock .note { font-size: 0.82rem; color: var(--soft); margin-top: 2px; }
+        .mock .tags { display: flex; gap: 8px; margin-top: 6px; font-size: 0.72rem; color: var(--muted); }
 
-        /* ---------- Mock test card ---------- */
-        .mock-test-card {
-            background: var(--paper-2);
-            border: 1px solid var(--line);
-            border-radius: var(--r-md);
-            padding: var(--sp-md) var(--sp-lg);
-            margin-top: var(--sp-md);
-        }
-        .mock-test-card h4 { font-family: var(--font-display); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ceed-red); margin-bottom: var(--sp-sm); }
-        .mock-test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--sp-md); }
-        .mock-stat { font-size: 0.78rem; }
-        .mock-stat .num { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--ink); }
-        .mock-stat .lbl { font-size: 0.68rem; text-transform: uppercase; color: var(--muted); }
+        /* Weekly */
+        .week { margin-bottom: 28px; }
+        .week .head { font-weight: 700; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+        .week .txt { font-size: 0.95rem; color: var(--ink); }
+        .week .focus { margin-top: 8px; font-size: 0.82rem; color: var(--soft); }
+        .week .focus b { font-weight: 600; color: var(--ink); }
 
-        /* ---------- Buttons ---------- */
-        .btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            border: none; cursor: pointer; font-family: var(--font-body); font-weight: 600; font-size: 0.82rem;
-            padding: 10px 18px; border-radius: 999px; transition: all 0.18s ease;
-        }
-        .btn-dark { background: var(--ink); color: #fff; }
-        .btn-dark:hover { background: var(--ceed-red); }
-        .btn-ghost { background: var(--white); color: var(--ink); border: 1px solid var(--line); }
-        .btn-ghost:hover { border-color: var(--ink); }
-        .btn-red { background: var(--ceed-red); color: #fff; }
-        .btn-red:hover { filter: brightness(1.08); }
+        /* Insights */
+        .ins { padding: 12px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+        .ins:first-child { border-top: none; padding-top: 0; }
+        .ins::before { content: '— '; color: var(--red); }
 
-        /* ---------- Content grid cards ---------- */
-        .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-lg); }
-        .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-lg); }
-        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-md); }
-        .card-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; }
-        .icon-btn { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 1rem; transition: color 0.15s; }
-        .icon-btn:hover { color: var(--ceed-red); }
-        .pin-item { padding: 10px 0; border-bottom: 1px solid var(--line); }
-        .pin-item:last-child { border-bottom: none; }
-        .pin-item .pt { font-weight: 600; font-size: 0.9rem; }
-        .pin-item .ptag { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
-        .pin-item .content { font-size: 0.8rem; color: var(--ink-soft); margin-top: 6px; white-space: pre-wrap; }
-
-        /* ---------- KANBAN BOARD ---------- */
-        .board-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-lg); gap: var(--sp-md); flex-wrap: wrap; }
-        .board-toolbar .filters { display: flex; gap: 8px; align-items: center; }
-        .chip-select { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 0.78rem; font-weight: 500; color: var(--ink-soft); cursor: pointer; }
-
-        .kanban {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: var(--sp-md);
-            align-items: start;
-        }
-        .kcol {
-            border-radius: var(--r-lg);
-            padding: 14px;
-            min-height: 200px;
-            transition: background 0.15s ease, box-shadow 0.15s ease;
-        }
-        .kcol[data-status="To Do"] { background: var(--col-todo); border: 1px solid var(--col-todo-edge); }
-        .kcol[data-status="In Progress"] { background: var(--col-progress); border: 1px solid var(--col-progress-edge); }
-        .kcol[data-status="In Review"] { background: var(--col-review); border: 1px solid var(--col-review-edge); }
-        .kcol[data-status="Completed"] { background: var(--col-done); border: 1px solid var(--col-done-edge); }
-        .kcol.drag-over { box-shadow: inset 0 0 0 2px var(--ink); }
-
-        .kcol-head {
-            display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 12px; padding: 0 4px;
-        }
-        .kcol-head .lhs { display: flex; align-items: center; gap: 8px; }
-        .kcol-dot { width: 8px; height: 8px; border-radius: 50%; }
-        .kcol[data-status="To Do"] .kcol-dot { background: #c56cd6; }
-        .kcol[data-status="In Progress"] .kcol-dot { background: #e0a24c; }
-        .kcol[data-status="In Review"] .kcol-dot { background: #4aa3d6; }
-        .kcol[data-status="Completed"] .kcol-dot { background: #8d6ee0; }
-        .kcol-title { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
-        .kcol-count { font-size: 0.72rem; font-weight: 600; color: var(--ink-soft); background: rgba(255,255,255,0.6); border-radius: 999px; padding: 2px 8px; }
-        .kcol-add { background: rgba(255,255,255,0.5); border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 1rem; color: var(--ink-soft); line-height: 1; transition: background 0.15s; }
-        .kcol-add:hover { background: #fff; }
-
-        .kcard {
-            background: var(--white);
-            border-radius: var(--r-md);
-            padding: 14px;
-            margin-bottom: 10px;
-            cursor: grab;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-            border: 1px solid rgba(0,0,0,0.03);
-        }
-        .kcard:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
-        .kcard.dragging { opacity: 0.4; }
-        .kcard-tags { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
-        .prio { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; }
-        .prio-high { background: #fdecea; color: #c0392b; }
-        .prio-medium { background: #fdf3e0; color: #b9770e; }
-        .prio-low { background: #eafaf1; color: #1e8449; }
-        .kcard-cat { font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; background: var(--paper-2); color: var(--ink-soft); }
-        .kcard-title { font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; line-height: 1.25; margin-bottom: 10px; }
-        .kcard-prog { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-        .kcard-prog .bar { flex: 1; height: 5px; background: var(--paper-2); border-radius: 3px; overflow: hidden; }
-        .kcard-prog .bar span { display: block; height: 100%; background: var(--ceed-blue); border-radius: 3px; }
-        .kcard-prog .pct { font-size: 0.65rem; font-weight: 700; color: var(--muted); min-width: 34px; text-align: right; }
-        .kcard-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; color: var(--muted); }
-        .kcard-due { display: inline-flex; align-items: center; gap: 4px; }
-        .kcard-avatar { width: 20px; height: 20px; border-radius: 50%; background: var(--ceed-red); color: #fff; font-size: 0.6rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-        .kadd-card { background: transparent; border: 1.5px dashed rgba(0,0,0,0.15); border-radius: var(--r-md); padding: 12px; text-align: center; font-size: 0.78rem; color: var(--ink-soft); cursor: pointer; font-weight: 500; transition: all 0.15s; }
-        .kadd-card:hover { background: rgba(255,255,255,0.6); border-color: var(--ink-soft); }
-
-        /* ---------- Calendar ---------- */
-        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-        .cal-hd { text-align: center; padding: 8px 0; font-weight: 700; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-        .cal-day {
-            background: var(--white); aspect-ratio: 1; border-radius: var(--r-sm); padding: 8px;
-            font-size: 0.78rem; font-weight: 500; position: relative; cursor: pointer;
-            border: 1px solid var(--line); transition: all 0.15s ease;
-        }
-        .cal-day:hover { border-color: var(--ink-soft); }
-        .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
-        .cal-day.done { background: #fdecea; border-color: #f5c6c1; }
-        .cal-day.done::after { content: ''; position: absolute; bottom: 7px; right: 7px; width: 6px; height: 6px; background: var(--ceed-red); border-radius: 50%; }
-        .cal-day.today { border: 2px solid var(--ink); font-weight: 800; }
-
-        /* ---------- Milestones ---------- */
-        .timeline { position: relative; padding-left: 28px; }
-        .timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
-        .tl-item { position: relative; margin-bottom: 28px; }
-        .tl-dot { position: absolute; left: -28px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 3px solid var(--ceed-red); }
-        .tl-item.completed .tl-dot { background: var(--ceed-red); border-color: var(--ceed-red); }
-        .tl-item.in-progress .tl-dot { background: var(--ceed-blue); border-color: var(--ceed-blue); }
-        .tl-title { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-        .tl-date { font-size: 0.72rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
-        .tl-desc { font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
-        .tl-status { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-top: 2px; }
-
-        /* ---------- Weekly / journal blocks ---------- */
-        .entry-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-lg); margin-bottom: var(--sp-md); font-family: var(--font-hand); }
-        .entry-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-md); padding-bottom: var(--sp-md); border-bottom: 1px solid var(--line); font-family: var(--font-body); }
-        .entry-date { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
-        .entry-badge { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ceed-red); }
-        .entry-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-lg); }
-        .field-lbl { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
-        .field-list { list-style: none; font-size: 0.86rem; }
-        .field-list li { margin-bottom: 4px; padding-left: 12px; position: relative; }
-        .field-list li::before { content: '—'; position: absolute; left: 0; color: var(--ceed-red); }
-
-        /* ---------- Forms / modal ---------- */
-        .overlay { position: fixed; inset: 0; background: rgba(20,20,22,0.55); backdrop-filter: blur(6px); z-index: 100; display: none; justify-content: center; align-items: center; padding: 20px; }
-        .overlay.on { display: flex; }
-        .modal { background: var(--paper); border-radius: var(--r-lg); width: 100%; max-width: 560px; padding: var(--sp-xl); max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,0.3); animation: fadeIn 0.25s ease; }
-        .form-group { margin-bottom: var(--sp-md); }
-        label { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 6px; color: var(--ink-soft); }
-        input[type="text"], input[type="date"], textarea, select {
-            width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: var(--r-sm);
-            font-family: var(--font-body); font-size: 0.9rem; background: var(--white); outline: none; transition: border-color 0.15s;
-        }
-        input:focus, textarea:focus, select:focus { border-color: var(--ink); }
-        .modal-actions { display: flex; gap: 10px; margin-top: var(--sp-lg); }
-
-        /* ---------- Animations ---------- */
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .anim { animation: fadeIn 0.5s cubic-bezier(0.22,1,0.36,1) both; }
-        .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.12s; } .d3 { animation-delay: 0.2s; }
-
-        /* ---------- Responsive ---------- */
-        @media (max-width: 1080px) {
-            .kanban { grid-template-columns: repeat(2, 1fr); }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 820px) {
-            .layout { grid-template-columns: 1fr; }
-            aside { height: auto; position: relative; border-radius: 0; }
-            .today-body, .content-grid, .entry-cols { grid-template-columns: 1fr; }
-            .countdown-value { font-size: 4rem; }
-            .kanban { grid-template-columns: 1fr; }
-        }
-
-        ::-webkit-scrollbar { width: 10px; height: 10px; }
-        ::-webkit-scrollbar-thumb { background: var(--paper-2); border-radius: 6px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--line); }
+        .empty { color: var(--muted); font-size: 0.9rem; padding: 24px 0; text-align: center; }
     </style>
 </head>
 <body>
-    <div class="layout">
-        <aside>
-            <div class="brand">
-                <div class="brand-lockup">
-                    <span class="brand-ceed">CEED</span>
-                    <span class="brand-year">2027 <span class="brand-arrow">↗</span></span>
-                </div>
-                <div class="brand-sub">Design Command Center</div>
-            </div>
+    <div class="wrap">
+        <header>
+            <div class="brand">CEED 2027</div>
+            <h1 id="countdown">—</h1>
+            <div class="sub" id="examdate">Design entrance exam</div>
+        </header>
 
-            <nav>
-                <ul>
-                    <li><a href="#" class="active" data-view="dashboard" onclick="showView('dashboard', this)"><span class="nav-ico">◆</span> Command Center</a></li>
-                    <li><a href="#" data-view="kanban" onclick="showView('kanban', this)"><span class="nav-ico">▤</span> Board</a></li>
-                    <li><a href="#" data-view="daily" onclick="showView('daily', this)"><span class="nav-ico">✎</span> Daily Journal</a></li>
-                    <li><a href="#" data-view="weekly" onclick="showView('weekly', this)"><span class="nav-ico">◷</span> Weekly Reviews</a></li>
-                    <li><a href="#" data-view="calendar" onclick="showView('calendar', this)"><span class="nav-ico">▦</span> Journey Map</a></li>
-                    <li><a href="#" data-view="notes" onclick="showView('notes', this)"><span class="nav-ico">◇</span> Design Notes</a></li>
-                    <li><a href="#" data-view="milestones" onclick="showView('milestones', this)"><span class="nav-ico">⚑</span> Milestones</a></li>
-                    <li><a href="#" data-view="academic" onclick="showView('academic', this)"><span class="nav-ico">△</span> Academic Tracker</a></li>
-                    <li><a href="#" data-view="deadlines" onclick="showView('deadlines', this)"><span class="nav-ico">⏱</span> Deadlines</a></li>
-                    <li><a href="#" data-view="insights" onclick="showView('insights', this)"><span class="nav-ico">◇</span> Key Insights</a></li>
-                </ul>
-            </nav>
+        <nav>
+            <button data-v="tasks" class="on" onclick="show('tasks')">Tasks</button>
+            <button data-v="journal" onclick="show('journal')">Journal</button>
+            <button data-v="mocks" onclick="show('mocks')">Mock Tests</button>
+            <button data-v="weekly" onclick="show('weekly')">Weekly</button>
+            <button data-v="insights" onclick="show('insights')">Insights</button>
+        </nav>
 
-            <div class="aside-foot">
-                <div class="k">Next milestone</div>
-                <div class="v" id="nm-title">—</div>
-                <div class="d" id="nm-days">— DAYS</div>
-            </div>
-        </aside>
-
-        <main id="view-container"></main>
-    </div>
-
-    <div id="overlay" class="overlay">
-        <div class="modal" id="modal-content"></div>
+        <div id="view"></div>
     </div>
 
     <script>
-        // ============ STATE ============
-        let state = {
-            daily: { entries: [] },
-            weekly: { reflections: [] },
-            notes: { notes: [], tasks: [], milestones: [], reminders: [] },
-            dashboard: { dailyActivities: [], academicRecords: {}, deadlines: {}, tasks: [], weeklyReflection: {} },
-            examDate: new Date('2027-01-17'),
-            currentView: 'dashboard',
-            today: new Date().toISOString().split('T')[0],
-            dataBase: "data/"
-        };
+        let D = null;
 
-        const COLUMNS = ['To Do', 'In Progress', 'In Review', 'Completed'];
-        const CAT_LABEL = {
-            'sketching': 'Sketching', 'typography': 'Typography', 'spatial': 'Spatial',
-            'color': 'Color', 'design-history': 'Design History', 'mock-test': 'Mock Test',
-            'accuracy-drill': 'Accuracy Drill', 'msq-strategy': 'MSQ Strategy',
-            'pattern-analysis': 'Pattern Analysis', 'time-management': 'Time Management'
-        };
-
-        // ============ DATA ============
-        async function loadData() {
+        async function load() {
             try {
-                const base = state.dataBase;
-                const getJSON = (f) => fetch(base + f).then(r => r.ok ? r.json() : null).catch(() => null);
-                const [d, w, n, db] = await Promise.all([
-                    getJSON("daily.json"),
-                    getJSON("weekly.json"),
-                    getJSON("notes.json"),
-                    getJSON("dashboard.json")
-                ]);
-                if (d) state.daily = d;
-                if (w) state.weekly = w;
-                if (n) state.notes = n;
-                if (db) state.dashboard = db;
-
-                // Normalize tasks
-                state.notes.tasks.forEach(t => {
-                    if (!t.status) t.status = t.completed ? 'Completed' : 'To Do';
-                    if (t.status === 'Completed') t.completed = true;
-                });
-
-                // Normalize milestones
-                state.notes.milestones.forEach(m => {
-                    if (!m.status) m.status = m.completed ? 'completed' : 'pending';
-                });
+                const r = await fetch('data/progress.json');
+                D = await r.json();
             } catch (e) {
-                console.error("Data load failed", e);
+                document.getElementById('view').innerHTML = '<div class="empty">Could not load data.</div>';
+                return;
             }
-            render();
+            header();
+            show('tasks');
         }
 
-        // ============ NAV ============
-        function showView(view, el) {
-            state.currentView = view;
-            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-            if (el) el.classList.add('active');
-            else { const a = document.querySelector(`nav a[data-view="${view}"]`); if (a) a.classList.add('active'); }
-            render();
+        function header() {
+            const days = Math.ceil((new Date(D.examDate) - new Date()) / 86400000);
+            document.getElementById('countdown').textContent = days + ' days';
+            document.getElementById('examdate').textContent =
+                new Date(D.examDate).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
         }
 
-        function render() {
-            updateSidebar();
-            const c = document.getElementById('view-container');
-            switch (state.currentView) {
-                case 'dashboard': renderDashboard(c); break;
-                case 'kanban': renderKanban(c); break;
-                case 'daily': renderDaily(c); break;
-                case 'weekly': renderWeekly(c); break;
-                case 'calendar': renderCalendar(c); break;
-                case 'notes': renderNotes(c); break;
-                case 'milestones': renderMilestones(c); break;
-                case 'academic': renderAcademic(c); break;
-                case 'deadlines': renderDeadlines(c); break;
-                case 'insights': renderInsights(c); break;
-            }
+        function show(v) {
+            document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+            const el = document.getElementById('view');
+            if (v === 'tasks') renderTasks(el);
+            if (v === 'journal') renderJournal(el);
+            if (v === 'mocks') renderMocks(el);
+            if (v === 'weekly') renderWeekly(el);
+            if (v === 'insights') renderInsights(el);
         }
 
-        function updateSidebar() {
-            const upcoming = state.notes.milestones
-                .filter(m => m.status !== 'completed' && new Date(m.date) >= new Date())
-                .sort((a, b) => new Date(a.date) - new Date(b.date));
-            const next = upcoming[0] || { title: 'CEED 2027 Exam', date: '2027-01-17' };
-            document.getElementById('nm-title').innerText = next.title;
-            const days = Math.ceil((new Date(next.date) - new Date()) / 86400000);
-            document.getElementById('nm-days').innerText = days + ' DAYS';
+        function renderTasks(el) {
+            const open = D.tasks.filter(t => !t.done);
+            const done = D.tasks.filter(t => t.done);
+            el.innerHTML = `
+                ${open.length ? open.map(t => `
+                    <div class="task" onclick="toggle('${t.id}')">
+                        <div class="chk"></div>
+                        <div><div class="t">${t.title}</div><div class="meta">${t.category} · due ${t.dueDate}</div></div>
+                    </div>`).join('') : '<div class="empty">All done.</div>'}
+                ${done.length ? `
+                    <div class="lbl" style="margin-top:28px;">Completed</div>
+                    ${done.map(t => `
+                        <div class="task done" onclick="toggle('${t.id}')">
+                            <div class="chk"></div>
+                            <div><div class="t">${t.title}</div></div>
+                        </div>`).join('')}` : ''}
+            `;
         }
 
-        // ============ HELPERS ============
-        function daysToExam() { return Math.ceil((state.examDate - new Date()) / 86400000); }
-
-        function calcStreak() {
-            const done = state.daily.entries.filter(e => e.completed).map(e => e.date).sort().reverse();
-            if (!done.length) return 0;
-            let s = 0; const today = new Date();
-            for (let i = 0; i < done.length; i++) {
-                const exp = new Date(today); exp.setDate(today.getDate() - i);
-                if (new Date(done[i]).toDateString() === exp.toDateString()) s++; else break;
-            }
-            return s;
+        function toggle(id) {
+            const t = D.tasks.find(t => t.id === id);
+            if (t) { t.done = !t.done; show('tasks'); }
         }
 
-        function todayTasks() { return state.notes.tasks.filter(t => t.dueDate === state.today && t.status !== 'Completed'); }
-        function todayHighlight() { const e = state.daily.entries.find(e => e.date === state.today); return e && e.highlight ? e.highlight : null; }
-
-        function toggleTask(id) {
-            const t = state.notes.tasks.find(t => t.id === id);
-            if (!t) return;
-            t.completed = !t.completed;
-            t.status = t.completed ? 'Completed' : 'To Do';
-            render();
+        function renderJournal(el) {
+            const entries = (D.journal || []).slice().reverse();
+            el.innerHTML = entries.length ? entries.map(e => `
+                <div class="entry">
+                    <div class="date">${fmt(e.date)}<span>${e.hours}h · ${e.mood}</span></div>
+                    <div class="hl">${e.highlight}</div>
+                    <div class="studied">${(e.studied || []).join(' · ')}</div>
+                </div>`).join('') : '<div class="empty">No entries yet.</div>';
         }
 
-        function moveTaskStatus(id, status) {
-            const t = state.notes.tasks.find(t => t.id === id);
-            if (!t) return;
-            t.status = status;
-            t.completed = status === 'Completed';
-            render();
-        }
-
-        function getMockProgress(entry) {
-            if (!entry.mockTest) return null;
-            const m = entry.mockTest;
-            const pct = Math.round((m.attempted / m.total) * 100);
-            return { ...m, pct };
-        }
-
-        // ============ DASHBOARD ============
-        function renderDashboard(c) {
-            const dLeft = daysToExam();
-            const doneDays = state.daily.entries.filter(e => e.completed).length;
-            const streak = calcStreak();
-            const done = state.notes.tasks.filter(t => t.completed).length;
-            const total = state.notes.tasks.length || 1;
-            const tt = todayTasks();
-            const hl = todayHighlight();
-
-            // Latest entry with mock test
-            const latestEntry = state.daily.entries.filter(e => e.completed).sort((a,b) => new Date(b.date) - new Date(a.date))[0];
-            const mockInfo = latestEntry && latestEntry.mockTest ? getMockProgress(latestEntry) : null;
-
-            c.innerHTML = `
-                <div class="anim">
-                    <div class="eyebrow">The countdown</div>
-                    <div class="countdown-hero">
-                        <div class="countdown-value">${dLeft}<span class="u">DAYS</span></div>
-                        <div class="countdown-meta">
-                            <div class="exam">CEED 2027 · Sunday, January 17</div>
-                            <div class="rule"></div>
-                            <div class="note">Every day is a sketch. Every sketch is progress toward the studio door.</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="stats-grid anim d2" style="margin-top:36px;">
-                    <div class="stat-card">
-                        <div class="stat-label">Days Logged</div>
-                        <div class="stat-value">${doneDays}</div>
-                        <div class="stat-progress"><div class="stat-progress-fill" style="width:${Math.min(100,(doneDays/60)*100)}%"></div></div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Current Streak</div>
-                        <div class="stat-value">${streak}<small> d</small></div>
-                        <div class="stat-progress"><div class="stat-progress-fill" style="width:${Math.min(100,(streak/7)*100)}%"></div></div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Tasks Complete</div>
-                        <div class="stat-value">${done}<small>/${total}</small></div>
-                        <div class="stat-progress"><div class="stat-progress-fill blue" style="width:${(done/total)*100}%"></div></div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Prep Velocity</div>
-                        <div class="stat-value">84<small>%</small></div>
-                        <div class="stat-progress"><div class="stat-progress-fill" style="width:84%"></div></div>
-                    </div>
-                </div>
-
-                ${mockInfo ? `
-                <div class="today-panel anim d3">
+        function renderMocks(el) {
+            const mocks = (D.mockTests || []).slice().reverse();
+            el.innerHTML = mocks.length ? `<div class="card">${mocks.map(m => `
+                <div class="mock">
                     <div class="head">
-                        <div class="t"><span class="dot"></span> Latest Mock Test</div>
-                        <div class="date">${latestEntry.date}</div>
+                        <div class="paper">${m.paper}</div>
+                        <div class="score">${m.score != null ? m.score : '—'}<small>${m.maxScore ? ' / ' + m.maxScore : ''}</small></div>
                     </div>
-                    <div class="mock-test-card">
-                        <h4>${mockInfo.paper}</h4>
-                        <div class="mock-test-grid">
-                            <div class="mock-stat"><div class="num">${mockInfo.attempted}</div><div class="lbl">Attempted</div></div>
-                            <div class="mock-stat"><div class="num">${mockInfo.total}</div><div class="lbl">Total Questions</div></div>
-                            <div class="mock-stat"><div class="num">${mockInfo.pct}%</div><div class="lbl">Attempted %</div></div>
-                            <div class="mock-stat"><div class="num">${mockInfo.timeTaken}</div><div class="lbl">Time Taken</div></div>
-                        </div>
-                        <div style="font-size:0.8rem;color:var(--muted);margin-top:8px;">Score: <span style="font-weight:700;color:var(--ink);">${mockInfo.score}</span></div>
+                    <div class="note">${m.notes || ''}</div>
+                    <div class="tags">
+                        ${m.percentile ? `<span>${m.percentile}th percentile</span>` : ''}
+                        ${m.attempted ? `<span>${m.attempted}/${m.total} attempted</span>` : ''}
+                        ${m.accuracy ? `<span>${m.accuracy}% accuracy</span>` : ''}
+                        <span>${m.date}</span>
                     </div>
-                </div>
-                ` : '<div style="color:var(--muted);margin-top:24px;">No mock test logged yet. Start with a timed practice paper.</div>'}
-
-                <div class="today-panel anim d3">
-                    <div class="head">
-                        <div class="t"><span class="dot"></span> Today's Focus</div>
-                        <div class="date">${new Date().toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'})}</div>
-                    </div>
-                    <div class="today-body">
-                        <div>
-                            ${tt.length ? tt.map(t => `
-                                <div class="task-row">
-                                    <div class="chk ${t.completed?'checked':''}" onclick="toggleTask('${t.id}')"></div>
-                                    <div>
-                                        <div class="task-title ${t.completed?'done':''}">${t.title}</div>
-                                        <div class="task-sub">${CAT_LABEL[t.category]||t.category} · ${t.priority} priority</div>
-                                    </div>
-                                </div>`).join('') : '<div style="color:var(--muted);font-size:0.9rem;padding:10px 0;">No tasks scheduled today. Open the Board to plan.</div>'}
-                            <button class="btn btn-dark" style="margin-top:18px;" onclick="openTaskModal()">+ New task</button>
-                        </div>
-                        <div class="highlight-box">
-                            <div class="lbl">Learning Highlight</div>
-                            <div class="txt">${hl ? '“'+hl+'”' : "What's the one thing you want to master today? Log your session to capture the insight."}</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="content-grid anim d3">
-                    <div class="card">
-                        <div class="card-header"><h3 class="card-title">This Week's Reflection</h3><button class="icon-btn" onclick="showView('weekly')">↗</button></div>
-                        <div style="font-style:italic;color:var(--ink-soft);font-size:0.92rem;">"${state.weekly.reflections[0]?.reflection || 'No reflection captured this week yet.'}"</div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header"><h3 class="card-title">Study Notes</h3><button class="icon-btn" onclick="showView('notes')">↗</button></div>
-                        ${state.notes.notes.slice(0,3).map(n => `
-                            <div class="pin-item">
-                                <div class="pt">${n.title}</div>
-                                <div class="ptag">${n.type || 'note'}</div>
-                                <div class="content">${n.content.slice(0,120)}…</div>
-                            </div>
-                        `).join('') || '<div style="color:var(--muted);font-size:0.85rem;">No notes yet.</div>'}
-                    </div>
-                </div>
-            `;
+                </div>`).join('')}</div>` : '<div class="empty">No mock tests logged.</div>';
         }
 
-        // ============ KANBAN ============
-        function renderKanban(c) {
-            const byStatus = {};
-            COLUMNS.forEach(s => byStatus[s] = []);
-            state.notes.tasks.forEach(t => {
-                const s = COLUMNS.includes(t.status) ? t.status : 'To Do';
-                byStatus[s].push(t);
-            });
-
-            c.innerHTML = `
-                <div class="view-head anim">
-                    <div>
-                        <div class="eyebrow">Overview · Board</div>
-                        <h1 class="page-title">Preparation Board</h1>
-                    </div>
-                    <button class="btn btn-red" onclick="openTaskModal()">+ Add Task</button>
-                </div>
-
-                <div class="board-toolbar anim d1">
-                    <div class="filters">
-                        <select class="chip-select" id="board-filter" onchange="filterBoard(this.value)">
-                            <option value="all">All categories</option>
-                            <option value="sketching">Sketching</option>
-                            <option value="typography">Typography</option>
-                            <option value="spatial">Spatial</option>
-                            <option value="color">Color</option>
-                            <option value="design-history">Design History</option>
-                            <option value="mock-test">Mock Test</option>
-                            <option value="accuracy-drill">Accuracy Drill</option>
-                            <option value="msq-strategy">MSQ Strategy</option>
-                            <option value="pattern-analysis">Pattern Analysis</option>
-                            <option value="time-management">Time Management</option>
-                        </select>
-                        <span style="font-size:0.78rem;color:var(--muted);">${state.notes.tasks.length} tasks · drag cards between columns</span>
-                    </div>
-                </div>
-
-                <div class="kanban anim d2" id="kanban">
-                    ${COLUMNS.map(status => {
-                        const cards = byStatus[status];
-                        return `
-                        <div class="kcol" data-status="${status}" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropCard(event,'${status}')">
-                            <div class="kcol-head">
-                                <div class="lhs">
-                                    <span class="kcol-dot"></span>
-                                    <span class="kcol-title">${status}</span>
-                                    <span class="kcol-count">${cards.length}</span>
-                                </div>
-                                <button class="kcol-add" title="Add task" onclick="openTaskModal('${status}')">+</button>
-                            </div>
-                            ${cards.map(t => `
-                                <div class="kcard" draggable="true" data-id="${t.id}" data-cat="${t.category}"
-                                     ondragstart="dragStart(event,'${t.id}')" ondragend="dragEnd(event)">
-                                    <div class="kcard-tags">
-                                        <span class="prio prio-${t.priority}">${t.priority}</span>
-                                        <span class="kcard-cat">${CAT_LABEL[t.category]||t.category}</span>
-                                    </div>
-                                    <div class="kcard-title">${t.title}</div>
-                                    <div class="kcard-prog">
-                                        <div class="bar"><span style="width:${t.completed?100:(status==='In Progress'?45:status==='In Review'?80:0)}%"></span></div>
-                                        <div class="pct">${t.completed?100:(status==='In Progress'?45:status==='In Review'?80:0)}%</div>
-                                    </div>
-                                    <div class="kcard-foot">
-                                        <span class="kcard-due">${t.dueDate ? '◷ '+t.dueDate : 'No date'}</span>
-                                        <span class="kcard-avatar">L</span>
-                                    </div>
-                                </div>
-                            `).join('')}
-                            <div class="kadd-card" onclick="openTaskModal('${status}')">+ Add a card</div>
-                        </div>`;
-                    }).join('')}
-                </div>
-            `;
+        function renderWeekly(el) {
+            const w = (D.weekly || []).slice().reverse();
+            el.innerHTML = w.length ? w.map(r => `
+                <div class="week">
+                    <div class="head">Week ${fmt(r.weekStart)} – ${fmt(r.weekEnd)} · ${r.days}/7 days · ${r.hours}h</div>
+                    <div class="txt">${r.reflection}</div>
+                    <div class="focus"><b>Next:</b> ${(r.focus || []).join(' · ')}</div>
+                </div>`).join('') : '<div class="empty">No weekly reflections.</div>';
         }
 
-        let dragId = null;
-        function dragStart(e, id) { dragId = id; e.target.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; }
-        function dragEnd(e) { e.target.classList.remove('dragging'); dragId = null; document.querySelectorAll('.kcol').forEach(c=>c.classList.remove('drag-over')); }
-        function dragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
-        function dragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
-        function dropCard(e, status) {
-            e.preventDefault();
-            e.currentTarget.classList.remove('drag-over');
-            if (dragId) moveTaskStatus(dragId, status);
-        }
-        function filterBoard(cat) {
-            document.querySelectorAll('.kcard').forEach(card => {
-                const show = (cat === 'all' || card.dataset.cat === cat);
-                card.style.display = show ? '' : 'none';
-            });
+        function renderInsights(el) {
+            const ins = D.insights || [];
+            el.innerHTML = ins.length ? `<div class="card">${ins.map(i => `
+                <div class="ins">${i}</div>`).join('')}</div>` : '<div class="empty">No insights yet.</div>';
         }
 
-        // ============ DAILY ============
-        function renderDaily(c) {
-            const entries = state.daily.entries.filter(e => e.completed).slice().reverse();
-            c.innerHTML = `
-                <div class="view-head anim">
-                    <div><div class="eyebrow">Reflection · Journal</div><h1 class="page-title">Daily Journal</h1></div>
-                </div>
-
-                <div class="card anim d1" style="margin-bottom:24px;">
-                    <div class="card-header"><h3 class="card-title">Log Today</h3><span style="font-size:0.75rem;color:var(--muted);">${state.today}</span></div>
-                    <div class="form-group"><label>What did you study?</label><textarea id="f-studied" rows="2" placeholder="Topics, exercises, papers covered…"></textarea></div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-                        <div class="form-group"><label>Key highlight / learning</label><textarea id="f-hl" rows="2" placeholder="The 'aha' moment…"></textarea></div>
-                        <div class="form-group"><label>What did you struggle with?</label><textarea id="f-str" rows="2" placeholder="Obstacles, friction…"></textarea></div>
-                    </div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-                        <div class="form-group"><label>Questions / ideas</label><textarea id="f-q" rows="2" placeholder="To explore later…"></textarea></div>
-                        <div class="form-group"><label>Tasks for tomorrow</label><textarea id="f-tom" rows="2" placeholder="Next actions…"></textarea></div>
-                    </div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-                        <div class="form-group"><label>Mood</label>
-                            <select id="f-mood"><option>focused</option><option>energized</option><option>curious</option><option>struggling</option><option>exhausted</option></select>
-                        </div>
-                        <div class="form-group"><label>Hours spent</label><input type="text" id="f-hrs" placeholder="e.g. 4.5"></div>
-                    </div>
-                    <div style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px;">
-                        <div class="eyebrow" style="margin-bottom:8px;">Mock Test (optional)</div>
-                        <div class="form-group"><label>Paper</label><input type="text" id="f-mock-paper" placeholder="e.g. CEED 2022 Part A"></div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
-                            <div class="form-group"><label>Attempted</label><input type="text" id="f-mock-attempted" placeholder="25"></div>
-                            <div class="form-group"><label>Total</label><input type="text" id="f-mock-total" placeholder="40"></div>
-                            <div class="form-group"><label>Score</label><input type="text" id="f-mock-score" placeholder="To be calculated"></div>
-                        </div>
-                        <div class="form-group"><label>Time taken</label><input type="text" id="f-mock-time" placeholder="60 minutes"></div>
-                    </div>
-                    <button class="btn btn-dark" onclick="saveDailyLog()">Save log</button>
-                </div>
-
-                <div class="eyebrow anim d2" style="margin-bottom:12px;">Past entries · ${entries.length}</div>
-                ${entries.map(e => {
-                    const mock = e.mockTest ? `
-                        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:0.82rem;">
-                            <div class="field-lbl" style="font-size:0.65rem;">Mock: ${e.mockTest.paper}</div>
-                            <div style="font-size:0.8rem;">Attempted ${e.mockTest.attempted}/${e.mockTest.total} · ${e.mockTest.timeTaken} · Score: ${e.mockTest.score}</div>
-                        </div>
-                    ` : '';
-                    return `
-                    <div class="entry-card anim d2">
-                        <div class="entry-head">
-                            <div class="entry-date">${new Date(e.date).toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'})}</div>
-                            <div class="entry-badge">${e.mood} · ${e.hoursSpent}h</div>
-                        </div>
-                        <div class="entry-cols">
-                            <div>
-                                <div class="field-lbl">Studied</div>
-                                <ul class="field-list">${(e.studied||[]).map(s=>`<li>${s}</li>`).join('')||'<li>—</li>'}</ul>
-                                <div class="field-lbl" style="margin-top:14px;">Highlight</div>
-                                <div style="font-size:0.86rem;font-style:italic;">${e.highlight||'—'}</div>
-                                ${mock}
-                            </div>
-                            <div>
-                                <div class="field-lbl">Struggle</div>
-                                <div style="font-size:0.86rem;margin-bottom:14px;">${e.struggled||'—'}</div>
-                                <div class="field-lbl">Tomorrow's focus</div>
-                                <ul class="field-list">${(e.tomorrowTasks||[]).map(t=>`<li>${t}</li>`).join('')||'<li>—</li>'}</ul>
-                            </div>
-                        </div>
-                    </div>`;
-                }).join('') || '<div class="card">No completed entries yet.</div>'}
-            `;
+        function fmt(d) {
+            return new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
         }
 
-        // ============ WEEKLY ============
-        function renderWeekly(c) {
-            const refs = state.weekly.reflections.slice().reverse();
-            c.innerHTML = `
-                <div class="view-head anim">
-                    <div><div class="eyebrow">Review · Weekly</div><h1 class="page-title">Weekly Reviews</h1></div>
-                </div>
-                ${refs.map(r => {
-                    const active = (r.completedDays||0) > 0;
-                    const mtp = r.mockTestPerformance;
-                    return `
-                    <div class="card anim d1" style="margin-bottom:18px;">
-                        <div class="entry-head">
-                            <div class="entry-date">Week of ${new Date(r.weekStart).toLocaleDateString('en-US',{month:'long', day:'numeric'})}</div>
-                            <div class="entry-badge">${r.completedDays||0}/7 days · ${r.totalHours||0}h</div>
-                        </div>
-                        ${active ? `
-                        <div class="entry-cols">
-                            <div>
-                                <div class="field-lbl">Highlights</div>
-                                <ul class="field-list">${(r.highlights||[]).map(h=>`<li>${h}</li>`).join('')||'<li>—</li>'}</ul>
-                                <div class="field-lbl" style="margin-top:14px;">Unfinished</div>
-                                <div style="font-size:0.86rem;color:var(--muted);">${(r.unfinished||[]).join(' · ')||'All clear'}</div>
-                            </div>
-                            <div>
-                                <div class="field-lbl">Reflection</div>
-                                <div style="font-size:0.9rem;font-style:italic;line-height:1.5;">${r.reflection||'—'}</div>
-                                <div class="field-lbl" style="margin-top:14px;">Focus next</div>
-                                <div style="font-size:0.86rem;">${(r.focusAreas||[]).join(' · ')||'—'}</div>
-                            </div>
-                        </div>
-                        ${mtp ? `
-                        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);">
-                            <div class="eyebrow" style="margin-bottom:8px;">Mock Test Performance</div>
-                            <div style="font-size:0.8rem;">
-                                <span style="font-weight:600;">Paper:</span> ${mtp.paper}<br>
-                                <span style="font-weight:600;">MCQ:</span> ${mtp.sectionIII_MCQ.correct}/${mtp.sectionIII_MCQ.attempted} correct · ${mtp.sectionIII_MCQ.errors}<br>
-                                <span style="font-weight:600;">MSQ:</span> ${mtp.sectionII_MSQ.correct}/${mtp.sectionII_MSQ.attempted} correct · ${mtp.sectionII_MSQ.errors}<br>
-                                <span style="font-weight:600;">Numerical:</span> ${mtp.sectionI_Numerical.correct}/${mtp.sectionI_Numerical.attempted} correct · ${mtp.sectionI_Numerical.errors}
-                            </div>
-                        </div>` : ''}` : '<div style="color:var(--muted);font-size:0.88rem;">No activity logged — fresh start available.</div>'}
-                    </div>`;
-                }).join('') || '<div class="card">No weekly reviews yet.</div>'}
-            `;
-        }
-
-        // ============ CALENDAR ============
-        function renderCalendar(c) {
-            const now = new Date();
-            const y = now.getFullYear(), m = now.getMonth();
-            const first = new Date(y, m, 1).getDay();
-            const nDays = new Date(y, m+1, 0).getDate();
-            const doneDates = new Set(state.daily.entries.filter(e=>e.completed).map(e=>e.date));
-            const monthHours = state.daily.entries.filter(e => e.date.startsWith(`${y}-${String(m+1).padStart(2,'0')}`)).reduce((a,e)=>a+(e.hoursSpent||0),0);
-
-            let cells = '';
-            for (let i=0;i<first;i++) cells += `<div class="cal-day empty"></div>`;
-            for (let d=1; d<=nDays; d++) {
-                const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-                const cls = ['cal-day', doneDates.has(ds)?'done':'', ds===state.today?'today':''].join(' ');
-                cells += `<div class="${cls}">${d}</div>`;
-            }
-
-            c.innerHTML = `
-                <div class="view-head anim">
-                    <div><div class="eyebrow">Journey · Map</div><h1 class="page-title">${now.toLocaleString('default',{month:'long'})} ${y}</h1></div>
-                </div>
-                <div class="card anim d1">
-                    <div class="cal-grid">
-                        ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="cal-hd">${d}</div>`).join('')}
-                        ${cells}
-                    </div>
-                </div>
-                <div class="stats-grid anim d2" style="margin-top:24px;">
-                    <div class="stat-card"><div class="stat-label">Days This Month</div><div class="stat-value">${[...doneDates].filter(d=>d.startsWith(`${y}-${String(m+1).padStart(2,'0')}`)).length}</div></div>
-                    <div class="stat-card"><div class="stat-label">Hours Logged</div><div class="stat-value">${monthHours.toFixed(1)}<small>h</small></div></div>
-                    <div class="stat-card"><div class="stat-label">Top Focus</div><div class="stat-value" style="font-size:1.3rem;">Spatial</div></div>
-                    <div class="stat-card"><div class="stat-label">Milestones Hit</div><div class="stat-value">${state.notes.milestones.filter(m=>m.status==='completed').length}</div></div>
-                </div>
-            `;
-        }
-
-        // ============ NOTES ============
-        function renderNotes(c) {
-            const notes = state.notes.notes;
-            const cats = ['sketching','typography','spatial','mock-test','design-history','color','accuracy-drill','msq-strategy','pattern-analysis','time-management'];
-            c.innerHTML = `
-                <div class="view-head anim">
-                    <div><div class="eyebrow">Library · Notes</div><h1 class="page-title">Design Notes</h1></div>
-                </div>
-                <div class="content-grid anim d1">
-                    <div class="card">
-                        <div class="card-header"><h3 class="card-title">Saved Notes</h3></div>
-                        ${notes.map(n => `
-                            <div class="pin-item">
-                                <div style="display:flex;justify-content:space-between;gap:8px;">
-                                    <div class="pt">${n.title}</div>
-                                    <span style="font-size:0.7rem;color:var(--ceed-red);">${n.type||'note'}</span>
-                                </div>
-                                <div style="font-size:0.8rem;color:var(--ink-soft);margin-top:6px;white-space:pre-line;max-height:60px;overflow:hidden;">${n.content.replace(/\*\*/g,'').slice(0,140)}…</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                    <div class="card">
-                        <div class="card-header"><h3 class="card-title">Open tasks by category</h3></div>
-                        ${cats.map(cat => {
-                            const list = state.notes.tasks.filter(t => t.category===cat && !t.completed);
-                            if (!list.length) return '';
-                            return `<div style="margin-bottom:14px;">
-                                <div class="field-lbl">${CAT_LABEL[cat]||cat}</div>
-                                ${list.map(t=>`
-                                    <div style="display:flex;align-items:center;gap:10px;padding:6px 0;">
-                                        <div class="chk" style="width:16px;height:16px;min-width:16px;margin-top:0;" onclick="toggleTask('${t.id}')"></div>
-                                        <span style="font-size:0.86rem;">${t.title}</span>
-                                    </div>`).join('')}
-                            </div>`;
-                        }).join('') || '<div style="color:var(--muted);font-size:0.85rem;">All tasks complete.</div>'}
-                    </div>
-                </div>
-            `;
-        }
-
-        // ============ MILESTONES ============
-        function renderMilestones(c) {
-            const ms = state.notes.milestones.slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
-            const dLeft = daysToExam();
-            c.innerHTML = `
-                <div class="view-head anim">
-                    <div><div class="eyebrow">Route · Milestones</div><h1 class="page-title">The Path to CEED</h1></div>
-                </div>
-                <div class="content-grid anim d1" style="grid-template-columns:1.4fr 1fr;">
-                    <div class="card">
-                        <div class="timeline">
-                            ${ms.map(m => `
-                                <div class="tl-item ${m.status}">
-                                    <div class="tl-dot"></div>
-                                    <div class="tl-title"><span>${m.title}</span><span class="tl-date">${m.date}</span></div>
-                                    <div class="tl-desc">${m.description}</div>
-                                    <div class="tl-status">${m.status.replace('-',' ')}</div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                    <div class="card" style="display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--ink);color:#fff;border:none;">
-                        <div class="eyebrow" style="color:#8a8a90;">Exam day</div>
-                        <div style="font-family:var(--font-display);font-weight:900;font-size:3.4rem;line-height:0.9;margin:8px 0;">${dLeft}</div>
-                        <div style="font-family:var(--font-display);font-weight:700;letter-spacing:0.1em;font-size:0.75rem;color:#9b9ba3;">DAYS REMAINING</div>
-                        <div style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.12);">
-                            <div style="font-family:var(--font-display);font-weight:800;font-size:1.1rem;">January 17, 2027</div>
-                            <div style="font-size:0.78rem;color:#9b9ba3;margin-top:4px;">Common Entrance Exam for Design</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-// ============ ACADEMIC ============
-        function renderAcademic(c) {
-            const ar = state.dashboard.academicRecords;
-            const sems = ar.semesters || [];
-            const agg = ar.aggregate || {};
-            const trajectory = ar.trajectory || '';
-
-            c.innerHTML = `
-                <div class="view-head anim">
-                    <div><div class="eyebrow">Progress · Academic</div><h1 class="page-title">Academic Tracker</h1></div>
-                </div>
-
-                <div class="content-grid anim d1">
-                    <div class="card">
-                        <div class="card-header"><h3 class="card-title">Semester Performance</h3></div>
-                        <div style="overflow-x:auto;">
-                            <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
-                                <thead>
-                                    <tr style="border-bottom:2px solid var(--line);">
-                                        <th style="text-align:left;padding:10px 8px;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Sem</th>
-                                        <th style="text-align:left;padding:10px 8px;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">SGPA</th>
-                                        <th style="text-align:left;padding:10px 8px;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Credits</th>
-                                        <th style="text-align:left;padding:10px 8px;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Result</th>
-                                        <th style="text-align:left;padding:10px 8px;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Note</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${sems.map(s => `
-                                        <tr style="border-bottom:1px solid var(--line);">
-                                            <td style="padding:10px 8px;font-family:var(--font-display);font-weight:700;">${s.semester}</td>
-                                            <td style="padding:10px 8px;font-family:var(--font-display);font-weight:800;${s.sgpa >= 8 ? 'color:var(--ceed-blue);' : s.sgpa === 0 ? 'color:var(--ceed-red);' : ''}">${s.sgpa}</td>
-                                            <td style="padding:10px 8px;">${s.credits}</td>
-                                            <td style="padding:10px 8px;font-size:0.75rem;">${s.result}</td>
-                                            <td style="padding:10px 8px;font-size:0.75rem;color:var(--muted);">${s.note || '—'}</td>
-                                        </tr>
-                                    `).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                        <div style="margin-top:16px;padding:12px;background:var(--paper-2);border-radius:var(--r-sm);">
-                            <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:4px;">Trajectory</div>
-                            <div style="font-size:0.82rem;color:var(--ink-soft);">${trajectory}</div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header"><h3 class="card-title">Aggregate</h3></div>
-                        <div style="text-align:center;padding:var(--sp-lg) 0;">
-                            <div style="font-family:var(--font-display);font-weight:900;font-size:3rem;color:var(--ink);">${agg.cgpaIncludingBackpaper || '—'}</div>
-                            <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-top:4px;">CGPA (incl. backpaper)</div>
-                            <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:0.8rem;color:var(--ink-soft);">
-                                ${agg.totalCreditsAttempted || 0} credits attempted · ${agg.totalCreditPoints || 0} credit points
-                            </div>
-                            ${agg.note ? `<div style="margin-top:12px;padding:10px;background:#fffbe6;border-radius:var(--r-sm);font-size:0.78rem;color:#8a7a00;">${agg.note}</div>` : ''}
-                        </div>
-                        <div style="margin-top:24px;">
-                            <div class="eyebrow">Programme</div>
-                            <div style="font-weight:600;margin-bottom:4px;">${ar.programme || '—'}</div>
-                            <div class="eyebrow" style="margin-top:12px;">Institution</div>
-                            <div style="font-weight:600;margin-bottom:4px;">${ar.institution || '—'}</div>
-                            <div class="eyebrow" style="margin-top:12px;">Enrolment</div>
-                            <div style="font-weight:600;margin-bottom:4px;">${ar.enrolmentNumber || '—'}</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card anim d2" style="margin-top:var(--sp-lg);">
-                    <div class="card-header"><h3 class="card-title">Grade Scale Reference</h3></div>
-                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;font-size:0.8rem;">
-                        <div style="padding:8px;background:#fdecea;border-radius:var(--r-sm);"><strong>A (10)</strong> <span style="color:var(--muted);">Outstanding</span></div>
-                        <div style="padding:8px;background:#fef3e0;border-radius:var(--r-sm);"><strong>A- (9)</strong> <span style="color:var(--muted);">Excellent</span></div>
-                        <div style="padding:8px;background:#eafaf1;border-radius:var(--r-sm);"><strong>B+ (8)</strong> <span style="color:var(--muted);">Very Good</span></div>
-                        <div style="padding:8px;background:#f0f0f5;border-radius:var(--r-sm);"><strong>B (7)</strong> <span style="color:var(--muted);">Good</span></div>
-                        <div style="padding:8px;background:#f5f0fa;border-radius:var(--r-sm);"><strong>C (6)</strong> <span style="color:var(--muted);">Average</span></div>
-                        <div style="padding:8px;background:#fdecea;border-radius:var(--r-sm);"><strong>F (0)</strong> <span style="color:var(--muted);">Fail</span></div>
-                    </div>
-                </div>
-            `;
-        }
-
-        // ============ DEADLINES ============
-        function renderDeadlines(c) {
-            const dl = state.dashboard.deadlines || {};
-            const ceedExam = dl.ceeadExam || '2027-01-17';
-            const nidRedline = dl.nidRedline || 'December 2026';
-            const allMocksBy = dl.allMocksBy || '2026-12-10';
-            const tasks = state.dashboard.tasks || [];
-
-            const daysToCeen = Math.ceil((new Date(ceedExam) - new Date()) / 86400000);
-            const daysToMocks = Math.ceil((new Date(allMocksBy) - new Date()) / 86400000);
-
-            c.innerHTML = `
-                <div class="view-head anim">
-                    <div><div class="eyebrow">Timeline · Deadlines</div><h1 class="page-title">Critical Deadlines</h1></div>
-                </div>
-
-                <div class="stats-grid anim d1">
-                    <div class="stat-card" style="border-left:4px solid var(--ceed-red);">
-                        <div class="stat-label">CEED 2027 Exam</div>
-                        <div class="stat-value">${daysToCeen}<small> days</small></div>
-                        <div style="font-size:0.8rem;color:var(--muted);margin-top:8px;">${new Date(ceedExam).toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'})}</div>
-                    </div>
-                    <div class="stat-card" style="border-left:4px solid var(--ceed-blue);">
-                        <div class="stat-label">All Mocks Complete</div>
-                        <div class="stat-value">${daysToMocks >= 0 ? daysToMocks : 0}<small> days</small></div>
-                        <div style="font-size:0.8rem;color:var(--muted);margin-top:8px;">Target: ${allMocksBy}</div>
-                    </div>
-                    <div class="stat-card" style="border-left:4px solid #c56cd6;">
-                        <div class="stat-label">NID Redline</div>
-                        <div class="stat-value" style="font-size:1.5rem;">${nidRedline}</div>
-                        <div style="font-size:0.8rem;color:var(--muted);margin-top:8px;">Application deadline</div>
-                    </div>
-                    <div class="stat-card" style="border-left:4px solid #4aa3d6;">
-                        <div class="stat-label">Active Tasks</div>
-                        <div class="stat-value">${tasks.filter(t => t.status !== 'Completed').length}</div>
-                        <div style="font-size:0.8rem;color:var(--muted);margin-top:8px;">${tasks.filter(t => t.status === 'Completed').length} completed</div>
-                    </div>
-                </div>
-
-                <div class="content-grid anim d2">
-                    <div class="card">
-                        <div class="card-header"><h3 class="card-title">Pending Tasks</h3></div>
-                        ${tasks.filter(t => t.status !== 'Completed').map(t => `
-                            <div class="pin-item" style="border-left:3px solid ${t.priority === 'high' ? 'var(--ceed-red)' : t.priority === 'medium' ? 'var(--ceed-blue)' : '#4aa3d6'}; padding-left:var(--sp-md);">
-                                <div style="display:flex;justify-content:space-between;align-items:center;">
-                                    <div class="pt" style="font-size:0.88rem;">${t.title}</div>
-                                    <span class="prio prio-${t.priority}" style="font-size:0.55rem;">${t.priority}</span>
-                                </div>
-                            </div>
-                        `).join('') || '<div style="color:var(--muted);text-align:center;padding:20px;">All tasks completed!</div>'}
-                    </div>
-                    <div class="card">
-                        <div class="card-header"><h3 class="card-title">Completed Tasks</h3></div>
-                        ${tasks.filter(t => t.status === 'Completed').map(t => `
-                            <div class="pin-item" style="opacity:0.6;">
-                                <div class="pt" style="font-size:0.88rem;text-decoration:line-through;color:var(--muted);">${t.title}</div>
-                                <span class="prio prio-${t.priority}" style="font-size:0.55rem;">${t.priority}</span>
-                            </div>
-                        `).join('') || '<div style="color:var(--muted);text-align:center;padding:20px;">No tasks completed yet.</div>'}
-                    </div>
-                </div>
-            `;
-        }
-
-        // ============ INSIGHTS ============
-        function renderInsights(c) {
-            const wr = state.dashboard.weeklyReflection || {};
-            const activities = state.dashboard.dailyActivities || [];
-            const today = new Date().toISOString().split('T')[0];
-            const todaysActivity = activities.find(a => a.date === today);
-
-            c.innerHTML = `
-                <div class="view-head anim">
-                    <div><div class="eyebrow">Analysis · Insights</div><h1 class="page-title">Key Insights</h1></div>
-                </div>
-
-                ${todaysActivity && todaysActivity.keyInsights ? `
-                <div class="card anim d1" style="border-left:4px solid var(--ceed-red);">
-                    <div class="card-header"><h3 class="card-title">Today's Mock Test Insights (${today})</h3></div>
-                    <ul class="field-list" style="font-size:0.9rem;line-height:1.8;">
-                        ${todaysActivity.keyInsights.map(i => `<li>${i}</li>`).join('')}
-                    </ul>
-                    ${todaysActivity.healthNote ? `
-                    <div style="margin-top:12px;padding:10px;background:#fffbe6;border-radius:var(--r-sm);font-size:0.8rem;color:#8a7a00;">
-                        <strong>Health Note:</strong> ${todaysActivity.healthNote}
-                    </div>` : ''}
-                </div>` : ''}
-
-                ${wr.reflection ? `
-                <div class="card anim d2" style="margin-top:var(--sp-lg);">
-                    <div class="card-header"><h3 class="card-title">Weekly Reflection (${wr.weekStart} – ${wr.weekEnd})</h3></div>
-                    <div style="font-style:italic;color:var(--ink-soft);font-size:0.95rem;line-height:1.6;margin-bottom:16px;">"${wr.reflection}"</div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-lg);">
-                        <div>
-                            <div class="field-lbl">Highlights</div>
-                            <ul class="field-list">${(wr.highlights||[]).map(h=>`<li>${h}</li>`).join('')||'<li>—</li>'}</ul>
-                        </div>
-                        <div>
-                            <div class="field-lbl">Focus Areas</div>
-                            <ul class="field-list">${(wr.focusAreas||[]).map(f=>`<li>${f}</li>`).join('')||'<li>—</li>'}</ul>
-                        </div>
-                    </div>
-                    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:0.75rem;color:var(--muted);">
-                        ${wr.completedDays || 0}/7 days · ${wr.totalHours || 0}h · Mood: ${wr.mood || '—'}
-                    </div>
-                </div>` : ''}
-
-                <div class="card anim d3" style="margin-top:var(--sp-lg);">
-                    <div class="card-header"><h3 class="card-title">Mock Test Performance Summary</h3></div>
-                    ${activities.filter(a => a.mockTests && a.mockTests.length > 0).map(a => `
-                        <div style="margin-bottom:16px;padding:12px;background:var(--paper-2);border-radius:var(--r-sm);">
-                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                                <div class="eyebrow">${a.date}</div>
-                                <div style="font-family:var(--font-display);font-weight:700;color:var(--ceed-red);">${a.mockTests.length} tests</div>
-                            </div>
-                            ${a.mockTests.map(m => `
-                                <div style="font-size:0.82rem;padding:4px 0;border-bottom:1px solid var(--line);">
-                                    <span style="font-weight:600;">${m.paper}:</span> ${m.score} (${m.percentile}) · Rank #${m.rank} · ${m.attempted}/${m.attempted + m.skipped} attempted · ${m.accuracy}% accuracy · ${m.time}
-                                </div>
-                            `).join('')}
-                        </div>
-                    `).join('') || '<div style="color:var(--muted);text-align:center;padding:20px;">No mock test data yet.</div>'}
-                </div>
-            `;
-        }
-
-        // ============ MODALS ============
-        function openTaskModal(defaultStatus) {
-            const ov = document.getElementById('overlay');
-            const st = defaultStatus || 'To Do';
-            document.getElementById('modal-content').innerHTML = `
-                <div class="eyebrow" style="margin-bottom:4px;">New card</div>
-                <h2 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:20px;">Add a task</h2>
-                <div class="form-group"><label>Title</label><input type="text" id="m-title" placeholder="What needs doing?"></div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-                    <div class="form-group"><label>Category</label>
-                        <select id="m-cat">
-                            <option value="sketching">Sketching</option><option value="typography">Typography</option>
-                            <option value="spatial">Spatial</option><option value="color">Color</option>
-                            <option value="design-history">Design History</option><option value="mock-test">Mock Test</option>
-                            <option value="accuracy-drill">Accuracy Drill</option><option value="msq-strategy">MSQ Strategy</option>
-                            <option value="pattern-analysis">Pattern Analysis</option><option value="time-management">Time Management</option>
-                        </select></div>
-                    <div class="form-group"><label>Priority</label>
-                        <select id="m-prio"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select></div>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-                    <div class="form-group"><label>Status</label>
-                        <select id="m-status">${COLUMNS.map(s=>`<option ${s===st?'selected':''}>${s}</option>`).join('')}</select></div>
-                    <div class="form-group"><label>Due date</label><input type="date" id="m-due"></div>
-                </div>
-                <div class="modal-actions">
-                    <button class="btn btn-dark" onclick="createTask()">Create</button>
-                    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
-                </div>
-            `;
-            ov.classList.add('on');
-        }
-
-        function closeModal() { document.getElementById('overlay').classList.remove('on'); }
-
-        function createTask() {
-            const title = document.getElementById('m-title').value.trim();
-            if (!title) { document.getElementById('m-title').focus(); return; }
-            state.notes.tasks.push({
-                id: 't' + Date.now(),
-                title,
-                category: document.getElementById('m-cat').value,
-                priority: document.getElementById('m-prio').value,
-                status: document.getElementById('m-status').value,
-                dueDate: document.getElementById('m-due').value,
-                completed: document.getElementById('m-status').value === 'Completed'
-            });
-            closeModal();
-            render();
-        }
-
-        function saveDailyLog() {
-            const split = (id) => (document.getElementById(id).value||'').split('\n').map(s=>s.trim()).filter(Boolean);
-            const entry = {
-                date: state.today,
-                completed: true,
-                studied: split('f-studied'),
-                highlight: document.getElementById('f-hl').value,
-                struggled: document.getElementById('f-str').value,
-                questions: split('f-q'),
-                tomorrowTasks: split('f-tom'),
-                mood: document.getElementById('f-mood').value,
-                hoursSpent: parseFloat(document.getElementById('f-hrs').value) || 0
-            };
-            const mp = document.getElementById('f-mock-paper').value.trim();
-            if (mp) {
-                entry.mockTest = {
-                    paper: mp,
-                    attempted: parseInt(document.getElementById('f-mock-attempted').value) || 0,
-                    total: parseInt(document.getElementById('f-mock-total').value) || 0,
-                    score: document.getElementById('f-mock-score').value || 'To be calculated',
-                    timeTaken: document.getElementById('f-mock-time').value || ''
-                };
-            }
-            const idx = state.daily.entries.findIndex(e => e.date === state.today);
-            if (idx >= 0) state.daily.entries[idx] = entry; else state.daily.entries.push(entry);
-            render();
-        }
-
-        document.getElementById('overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeModal(); });
-
-        // ============ INIT ============
-        loadData().catch(e => console.error("loadData failed", e));
+        load();
     </script>
 </body>
 </html>
