@@ -1,0 +1,135 @@
+{
+  "version": "1.0",
+  "created": "2026-12-04",
+  "lastUpdated": "2026-12-04",
+  "type": "consolidated-tracking",
+  "dailyActivities": [
+    {
+      "date": "2026-12-03",
+      "completed": true,
+      "studied": [
+        "Product sketching - 1 hour focused sketching session",
+        "Beach photography - observational capture of natural forms and light",
+        "Poster design - creative typography and layout exploration",
+        "Instagram sharing - portfolio building through social media"
+      ],
+      "highlight": "Integrated product observation, photography, and digital design across three mediums",
+      "struggled": "Balancing analog sketching with digital poster creation - maintaining consistent aesthetic language",
+      "mood": "creative and experimental",
+      "hoursSpent": 3.0,
+      "observations": {
+        "productFormLanguage": [
+          "Organic curves in beach objects translating well to product sketch",
+          "Geometric vs organic tension observed in product forms",
+          "How lighting conditions change material perception in product photography"
+        ],
+        "posterDesignInsights": [
+          "Typography hierarchy needs more research for product portfolio posters",
+          "Color palette from beach photography could inform product mood boards"
+        ]
+      },
+      "studyNotes": {
+        "sketching": "Product form language practice with observational drawing",
+        "photography": "Using beach environment for texture and light study",
+        "digitalDesign": "Posters as portfolio pieces - exploring product-to-layout translation"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "completed": false,
+      "studied": [
+        "UCEED 2021 mock test - Part A completed",
+        "UCEED 2023 mock test - Part A completed",
+        "Mini Project-II officially graded A (18 credits, 9.67 SGPA confirmed)"
+      ],
+      "highlight": "Two mock tests completed same day. UCEED 2021: 87.17/240 (52nd percentile). UCEED 2023: 82.16/240 (43rd percentile). Attempted 51/68 vs 43/68 - more attempts but analytical reasoning remains weak.",
+      "struggled": "Analytical Reasoning 14%, Numerical Reasoning 0%, Hard questions 43%. Time spent on wrong answers: 1h 16m total, NAT consumed 88% of wrong-answer time. Cold reduced stamina.",
+      "mood": "insightful but health-constrained",
+      "hoursSpent": 5.0,
+      "mockTests": [
+        {
+          "paper": "UCEED 2021",
+          "score": "87.17/240",
+          "percentile": "52nd",
+          "rank": "#178/369",
+          "attempted": 43,
+          "skipped": 23,
+          "accuracy": 67,
+          "time": "2h 29m",
+          "date": "2026-12-04"
+        },
+        {
+          "paper": "UCEED 2023",
+          "score": "82.16/240",
+          "percentile": "43rd",
+          "rank": "#319/560",
+          "attempted": 51,
+          "skipped": 13,
+          "accuracy": 53,
+          "time": "2h 29m",
+          "date": "2026-12-04"
+        }
+      ],
+      "keyInsights": [
+        "UCEED Part A is 80%+ observational - the 'analytical trap' wastes time",
+        "MSQ questions reward pure visual pattern recognition over calculation",
+        "NAT section time bleed: 58m for 14 questions with only +8 marks gained",
+        "Attempted more questions on Mock 2 (51 vs 43) - stamina improving despite cold"
+      ],
+      "healthNote": "Cold this week - reduced concentration stamina, affecting mock test endurance and cognitive recovery speed."
+    }
+  ],
+  "academicRecords": {
+    "enrolmentNumber": "23BEC018",
+    "programme": "B.Tech (Electronics and Communication Engineering)",
+    "institution": "IIIT Dharwad",
+    "semesters": [
+      {"semester": 1, "sgpa": 6.81, "credits": 21, "result": "PASS"},
+      {"semester": 2, "sgpa": 7.00, "credits": 19, "result": "PASS"},
+      {"semester": 3, "sgpa": 6.96, "credits": 23, "result": "PASS"},
+      {"semester": 4, "sgpa": 0.00, "credits": 25, "result": "QUALIFIED WITH BACK PAPERS", "note": "Backpaper in HS156 (1 credit, F grade)"},
+      {"semester": 5, "sgpa": 8.28, "credits": 25, "result": "PASS"},
+      {"semester": 6, "sgpa": 9.27, "credits": 22, "result": "PASS"},
+      {"semester": 7, "sgpa": 9.67, "credits": 18, "result": "PASS", "note": "Mini Project-II officially graded A (confirmed 2026-12-04)"}
+    ],
+    "aggregate": {
+      "totalCreditsAttempted": 153,
+      "totalCreditPoints": 1207,
+      "cgpaIncludingBackpaper": 7.89,
+      "note": "Mini Project-II officially graded A. CGPA updated from 7.86 -> 7.89."
+    },
+    "trajectory": "Early semesters (6.8-7.0) -> Sem IV backpaper dip -> Strong recovery (8.28 -> 9.27 -> 9.67). Last 12 courses mostly A-/A."
+  },
+  "deadlines": {
+    "ceeadExam": "2027-01-17",
+    "nidRedline": "December 2026",
+    "allMocksBy": "2026-12-10"
+  },
+  "tasks": [
+    {"title": "Complete remaining surface counting drills (10 problems, verify thrice)", "status": "To Do", "priority": "high"},
+    {"title": "Analyze wrong answers from mocks 1 and 2 - categorize by topic", "status": "To Do", "priority": "high"},
+    {"title": "Start third mock test per Dec 10 deadline", "status": "To Do", "priority": "high"},
+    {"title": "Create KDP book cover mockup - minimum viable experiment", "status": "To Do", "priority": "medium"},
+    {"title": "Study design behind Indian currency notes and coins", "status": "To Do", "priority": "medium"},
+    {"title": "Continue Attrangi AI narrative development for portfolio", "status": "To Do", "priority": "medium"},
+    {"title": "Finalize 3 portfolio case studies", "status": "To Do", "priority": "high"}
+  ],
+  "weeklyReflection": {
+    "weekStart": "2026-12-04",
+    "weekEnd": "2026-12-10",
+    "completedDays": 2,
+    "totalHours": 9.5,
+    "highlights": [
+      "Two UCEED mock tests completed same day despite cold",
+      "Semester 7 officially complete: Mini Project-II graded A, SGPA 9.67",
+      "Analytical trap pattern identified and logged"
+    ],
+    "reflection": "Consistent pattern across both mock tests: Part A is primarily observational. The analytical reflex wastes time. NAT section bleeds time. Cognitive stamina building despite cold.",
+    "focusAreas": [
+      "Third mock test per Dec 10 deadline",
+      "Reduce time spent on wrong-answer questions",
+      "Complete remaining surface counting drills"
+    ],
+    "mood": "insightful but health-constrained"
+  }
+}

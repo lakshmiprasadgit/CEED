@@ -403,6 +403,9 @@
                     <li><a href="#" data-view="calendar" onclick="showView('calendar', this)"><span class="nav-ico">▦</span> Journey Map</a></li>
                     <li><a href="#" data-view="notes" onclick="showView('notes', this)"><span class="nav-ico">◇</span> Design Notes</a></li>
                     <li><a href="#" data-view="milestones" onclick="showView('milestones', this)"><span class="nav-ico">⚑</span> Milestones</a></li>
+                    <li><a href="#" data-view="academic" onclick="showView('academic', this)"><span class="nav-ico">△</span> Academic Tracker</a></li>
+                    <li><a href="#" data-view="deadlines" onclick="showView('deadlines', this)"><span class="nav-ico">⏱</span> Deadlines</a></li>
+                    <li><a href="#" data-view="insights" onclick="showView('insights', this)"><span class="nav-ico">◇</span> Key Insights</a></li>
                 </ul>
             </nav>
 
@@ -426,6 +429,7 @@
             daily: { entries: [] },
             weekly: { reflections: [] },
             notes: { notes: [], tasks: [], milestones: [], reminders: [] },
+            dashboard: { dailyActivities: [], academicRecords: {}, deadlines: {}, tasks: [], weeklyReflection: {} },
             examDate: new Date('2027-01-17'),
             currentView: 'dashboard',
             today: new Date().toISOString().split('T')[0],
@@ -445,14 +449,16 @@
             try {
                 const base = state.dataBase;
                 const getJSON = (f) => fetch(base + f).then(r => r.ok ? r.json() : null).catch(() => null);
-                const [d, w, n] = await Promise.all([
+                const [d, w, n, db] = await Promise.all([
                     getJSON("daily.json"),
                     getJSON("weekly.json"),
-                    getJSON("notes.json")
+                    getJSON("notes.json"),
+                    getJSON("dashboard.json")
                 ]);
                 if (d) state.daily = d;
                 if (w) state.weekly = w;
                 if (n) state.notes = n;
+                if (db) state.dashboard = db;
 
                 // Normalize tasks
                 state.notes.tasks.forEach(t => {
@@ -490,6 +496,9 @@
                 case 'calendar': renderCalendar(c); break;
                 case 'notes': renderNotes(c); break;
                 case 'milestones': renderMilestones(c); break;
+                case 'academic': renderAcademic(c); break;
+                case 'deadlines': renderDeadlines(c); break;
+                case 'insights': renderInsights(c); break;
             }
         }
 
@@ -971,6 +980,211 @@
                             <div style="font-size:0.78rem;color:#9b9ba3;margin-top:4px;">Common Entrance Exam for Design</div>
                         </div>
                     </div>
+                </div>
+            `;
+        }
+
+// ============ ACADEMIC ============
+        function renderAcademic(c) {
+            const ar = state.dashboard.academicRecords;
+            const sems = ar.semesters || [];
+            const agg = ar.aggregate || {};
+            const trajectory = ar.trajectory || '';
+
+            c.innerHTML = `
+                <div class="view-head anim">
+                    <div><div class="eyebrow">Progress · Academic</div><h1 class="page-title">Academic Tracker</h1></div>
+                </div>
+
+                <div class="content-grid anim d1">
+                    <div class="card">
+                        <div class="card-header"><h3 class="card-title">Semester Performance</h3></div>
+                        <div style="overflow-x:auto;">
+                            <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+                                <thead>
+                                    <tr style="border-bottom:2px solid var(--line);">
+                                        <th style="text-align:left;padding:10px 8px;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Sem</th>
+                                        <th style="text-align:left;padding:10px 8px;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">SGPA</th>
+                                        <th style="text-align:left;padding:10px 8px;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Credits</th>
+                                        <th style="text-align:left;padding:10px 8px;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Result</th>
+                                        <th style="text-align:left;padding:10px 8px;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${sems.map(s => `
+                                        <tr style="border-bottom:1px solid var(--line);">
+                                            <td style="padding:10px 8px;font-family:var(--font-display);font-weight:700;">${s.semester}</td>
+                                            <td style="padding:10px 8px;font-family:var(--font-display);font-weight:800;${s.sgpa >= 8 ? 'color:var(--ceed-blue);' : s.sgpa === 0 ? 'color:var(--ceed-red);' : ''}">${s.sgpa}</td>
+                                            <td style="padding:10px 8px;">${s.credits}</td>
+                                            <td style="padding:10px 8px;font-size:0.75rem;">${s.result}</td>
+                                            <td style="padding:10px 8px;font-size:0.75rem;color:var(--muted);">${s.note || '—'}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div style="margin-top:16px;padding:12px;background:var(--paper-2);border-radius:var(--r-sm);">
+                            <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:4px;">Trajectory</div>
+                            <div style="font-size:0.82rem;color:var(--ink-soft);">${trajectory}</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3 class="card-title">Aggregate</h3></div>
+                        <div style="text-align:center;padding:var(--sp-lg) 0;">
+                            <div style="font-family:var(--font-display);font-weight:900;font-size:3rem;color:var(--ink);">${agg.cgpaIncludingBackpaper || '—'}</div>
+                            <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-top:4px;">CGPA (incl. backpaper)</div>
+                            <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:0.8rem;color:var(--ink-soft);">
+                                ${agg.totalCreditsAttempted || 0} credits attempted · ${agg.totalCreditPoints || 0} credit points
+                            </div>
+                            ${agg.note ? `<div style="margin-top:12px;padding:10px;background:#fffbe6;border-radius:var(--r-sm);font-size:0.78rem;color:#8a7a00;">${agg.note}</div>` : ''}
+                        </div>
+                        <div style="margin-top:24px;">
+                            <div class="eyebrow">Programme</div>
+                            <div style="font-weight:600;margin-bottom:4px;">${ar.programme || '—'}</div>
+                            <div class="eyebrow" style="margin-top:12px;">Institution</div>
+                            <div style="font-weight:600;margin-bottom:4px;">${ar.institution || '—'}</div>
+                            <div class="eyebrow" style="margin-top:12px;">Enrolment</div>
+                            <div style="font-weight:600;margin-bottom:4px;">${ar.enrolmentNumber || '—'}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card anim d2" style="margin-top:var(--sp-lg);">
+                    <div class="card-header"><h3 class="card-title">Grade Scale Reference</h3></div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;font-size:0.8rem;">
+                        <div style="padding:8px;background:#fdecea;border-radius:var(--r-sm);"><strong>A (10)</strong> <span style="color:var(--muted);">Outstanding</span></div>
+                        <div style="padding:8px;background:#fef3e0;border-radius:var(--r-sm);"><strong>A- (9)</strong> <span style="color:var(--muted);">Excellent</span></div>
+                        <div style="padding:8px;background:#eafaf1;border-radius:var(--r-sm);"><strong>B+ (8)</strong> <span style="color:var(--muted);">Very Good</span></div>
+                        <div style="padding:8px;background:#f0f0f5;border-radius:var(--r-sm);"><strong>B (7)</strong> <span style="color:var(--muted);">Good</span></div>
+                        <div style="padding:8px;background:#f5f0fa;border-radius:var(--r-sm);"><strong>C (6)</strong> <span style="color:var(--muted);">Average</span></div>
+                        <div style="padding:8px;background:#fdecea;border-radius:var(--r-sm);"><strong>F (0)</strong> <span style="color:var(--muted);">Fail</span></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ DEADLINES ============
+        function renderDeadlines(c) {
+            const dl = state.dashboard.deadlines || {};
+            const ceedExam = dl.ceeadExam || '2027-01-17';
+            const nidRedline = dl.nidRedline || 'December 2026';
+            const allMocksBy = dl.allMocksBy || '2026-12-10';
+            const tasks = state.dashboard.tasks || [];
+
+            const daysToCeen = Math.ceil((new Date(ceedExam) - new Date()) / 86400000);
+            const daysToMocks = Math.ceil((new Date(allMocksBy) - new Date()) / 86400000);
+
+            c.innerHTML = `
+                <div class="view-head anim">
+                    <div><div class="eyebrow">Timeline · Deadlines</div><h1 class="page-title">Critical Deadlines</h1></div>
+                </div>
+
+                <div class="stats-grid anim d1">
+                    <div class="stat-card" style="border-left:4px solid var(--ceed-red);">
+                        <div class="stat-label">CEED 2027 Exam</div>
+                        <div class="stat-value">${daysToCeen}<small> days</small></div>
+                        <div style="font-size:0.8rem;color:var(--muted);margin-top:8px;">${new Date(ceedExam).toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'})}</div>
+                    </div>
+                    <div class="stat-card" style="border-left:4px solid var(--ceed-blue);">
+                        <div class="stat-label">All Mocks Complete</div>
+                        <div class="stat-value">${daysToMocks >= 0 ? daysToMocks : 0}<small> days</small></div>
+                        <div style="font-size:0.8rem;color:var(--muted);margin-top:8px;">Target: ${allMocksBy}</div>
+                    </div>
+                    <div class="stat-card" style="border-left:4px solid #c56cd6;">
+                        <div class="stat-label">NID Redline</div>
+                        <div class="stat-value" style="font-size:1.5rem;">${nidRedline}</div>
+                        <div style="font-size:0.8rem;color:var(--muted);margin-top:8px;">Application deadline</div>
+                    </div>
+                    <div class="stat-card" style="border-left:4px solid #4aa3d6;">
+                        <div class="stat-label">Active Tasks</div>
+                        <div class="stat-value">${tasks.filter(t => t.status !== 'Completed').length}</div>
+                        <div style="font-size:0.8rem;color:var(--muted);margin-top:8px;">${tasks.filter(t => t.status === 'Completed').length} completed</div>
+                    </div>
+                </div>
+
+                <div class="content-grid anim d2">
+                    <div class="card">
+                        <div class="card-header"><h3 class="card-title">Pending Tasks</h3></div>
+                        ${tasks.filter(t => t.status !== 'Completed').map(t => `
+                            <div class="pin-item" style="border-left:3px solid ${t.priority === 'high' ? 'var(--ceed-red)' : t.priority === 'medium' ? 'var(--ceed-blue)' : '#4aa3d6'}; padding-left:var(--sp-md);">
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <div class="pt" style="font-size:0.88rem;">${t.title}</div>
+                                    <span class="prio prio-${t.priority}" style="font-size:0.55rem;">${t.priority}</span>
+                                </div>
+                            </div>
+                        `).join('') || '<div style="color:var(--muted);text-align:center;padding:20px;">All tasks completed!</div>'}
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3 class="card-title">Completed Tasks</h3></div>
+                        ${tasks.filter(t => t.status === 'Completed').map(t => `
+                            <div class="pin-item" style="opacity:0.6;">
+                                <div class="pt" style="font-size:0.88rem;text-decoration:line-through;color:var(--muted);">${t.title}</div>
+                                <span class="prio prio-${t.priority}" style="font-size:0.55rem;">${t.priority}</span>
+                            </div>
+                        `).join('') || '<div style="color:var(--muted);text-align:center;padding:20px;">No tasks completed yet.</div>'}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ INSIGHTS ============
+        function renderInsights(c) {
+            const wr = state.dashboard.weeklyReflection || {};
+            const activities = state.dashboard.dailyActivities || [];
+            const today = new Date().toISOString().split('T')[0];
+            const todaysActivity = activities.find(a => a.date === today);
+
+            c.innerHTML = `
+                <div class="view-head anim">
+                    <div><div class="eyebrow">Analysis · Insights</div><h1 class="page-title">Key Insights</h1></div>
+                </div>
+
+                ${todaysActivity && todaysActivity.keyInsights ? `
+                <div class="card anim d1" style="border-left:4px solid var(--ceed-red);">
+                    <div class="card-header"><h3 class="card-title">Today's Mock Test Insights (${today})</h3></div>
+                    <ul class="field-list" style="font-size:0.9rem;line-height:1.8;">
+                        ${todaysActivity.keyInsights.map(i => `<li>${i}</li>`).join('')}
+                    </ul>
+                    ${todaysActivity.healthNote ? `
+                    <div style="margin-top:12px;padding:10px;background:#fffbe6;border-radius:var(--r-sm);font-size:0.8rem;color:#8a7a00;">
+                        <strong>Health Note:</strong> ${todaysActivity.healthNote}
+                    </div>` : ''}
+                </div>` : ''}
+
+                ${wr.reflection ? `
+                <div class="card anim d2" style="margin-top:var(--sp-lg);">
+                    <div class="card-header"><h3 class="card-title">Weekly Reflection (${wr.weekStart} – ${wr.weekEnd})</h3></div>
+                    <div style="font-style:italic;color:var(--ink-soft);font-size:0.95rem;line-height:1.6;margin-bottom:16px;">"${wr.reflection}"</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-lg);">
+                        <div>
+                            <div class="field-lbl">Highlights</div>
+                            <ul class="field-list">${(wr.highlights||[]).map(h=>`<li>${h}</li>`).join('')||'<li>—</li>'}</ul>
+                        </div>
+                        <div>
+                            <div class="field-lbl">Focus Areas</div>
+                            <ul class="field-list">${(wr.focusAreas||[]).map(f=>`<li>${f}</li>`).join('')||'<li>—</li>'}</ul>
+                        </div>
+                    </div>
+                    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:0.75rem;color:var(--muted);">
+                        ${wr.completedDays || 0}/7 days · ${wr.totalHours || 0}h · Mood: ${wr.mood || '—'}
+                    </div>
+                </div>` : ''}
+
+                <div class="card anim d3" style="margin-top:var(--sp-lg);">
+                    <div class="card-header"><h3 class="card-title">Mock Test Performance Summary</h3></div>
+                    ${activities.filter(a => a.mockTests && a.mockTests.length > 0).map(a => `
+                        <div style="margin-bottom:16px;padding:12px;background:var(--paper-2);border-radius:var(--r-sm);">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                <div class="eyebrow">${a.date}</div>
+                                <div style="font-family:var(--font-display);font-weight:700;color:var(--ceed-red);">${a.mockTests.length} tests</div>
+                            </div>
+                            ${a.mockTests.map(m => `
+                                <div style="font-size:0.82rem;padding:4px 0;border-bottom:1px solid var(--line);">
+                                    <span style="font-weight:600;">${m.paper}:</span> ${m.score} (${m.percentile}) · Rank #${m.rank} · ${m.attempted}/${m.attempted + m.skipped} attempted · ${m.accuracy}% accuracy · ${m.time}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `).join('') || '<div style="color:var(--muted);text-align:center;padding:20px;">No mock test data yet.</div>'}
                 </div>
             `;
         }
