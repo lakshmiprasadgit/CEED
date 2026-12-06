@@ -19,14 +19,17 @@
   "mockTests": [
     { "date": "2026-11-26", "paper": "CEED 2022 Part A", "score": null, "maxScore": null, "attempted": 25, "total": 40, "notes": "Strong on MCQ, struggled with Numerical and MSQ" },
     { "date": "2026-12-04", "paper": "UCEED 2021", "score": 87.17, "maxScore": 240, "percentile": 52, "attempted": 43, "total": 68, "accuracy": 67, "notes": "Analytical trap wastes time; MSQ rewards visual pattern recognition" },
-    { "date": "2026-12-04", "paper": "UCEED 2023", "score": 82.16, "maxScore": 240, "percentile": 43, "attempted": 51, "total": 68, "accuracy": 53, "notes": "NAT time bleed: 58m for 14 questions, only +8 marks" }
+    { "date": "2026-12-04", "paper": "UCEED 2023", "score": 82.16, "maxScore": 240, "percentile": 43, "attempted": 51, "total": 68, "accuracy": 53, "notes": "NAT time bleed: 58m for 14 questions, only +8 marks" },
+    { "date": "2026-12-06", "paper": "CEED 2026 Part A", "score": 63.50, "maxScore": 150, "percentile": 62, "attempted": 33, "total": 44, "accuracy": 64, "notes": "NAT weakest 3/8, 0 net marks. MSQ strong 8/10 (+15 net). MCQ strong 22/26 (+48.5 net). 59m 52s. Accuracy 64% vs 53% on UCEED 2023 - improving." }
   ],
   "journal": [
     { "date": "2026-11-26", "hours": 3.5, "mood": "focused", "highlight": "Completed timed 60-minute mock test - strong on MCQ, struggled with Numerical and MSQ sections", "studied": ["2022 paper analysis", "Question categorization", "MSQ patterns", "Time allocation"] },
     { "date": "2026-11-27", "hours": 3.0, "mood": "balanced", "highlight": "DMart checkout flow and product placement revealed practical design decisions for mass-market retail", "studied": ["Memory drawing - human figures", "DMart observation"] },
     { "date": "2026-11-29", "hours": 4.0, "mood": "productive", "highlight": "Park sketching + timed MCQ practice (45 questions in 35 min). Created observation checklist.", "studied": ["Park observational sketching", "Timed MCQ test", "NID application research"] },
     { "date": "2026-12-01", "hours": 3.5, "mood": "curious", "highlight": "Live sketch at Kirana shop despite fever. Discovered KDP book design opportunity.", "studied": ["Kirana shop sketching", "Logo pattern analysis", "KDP exploration"] },
-    { "date": "2026-12-03", "hours": 3.0, "mood": "creative", "highlight": "Product sketching, beach photography, poster design - integrated three mediums", "studied": ["Product sketching", "Beach photography", "Poster design"] }
+    { "date": "2026-12-03", "hours": 3.0, "mood": "creative", "highlight": "Product sketching, beach photography, poster design - integrated three mediums", "studied": ["Product sketching", "Beach photography", "Poster design"] },
+    { "date": "2026-12-04", "hours": 5.0, "mood": "insightful but health-constrained", "highlight": "Two UCEED mocks same day: 2021 scored 87.17/240 (52nd pct), 2023 scored 82.16/240 (43rd pct). Attempted 51/68 on the second - more attempts, analytical reasoning still weak at 14%", "studied": ["UCEED 2021 mock test", "UCEED 2023 mock test", "Mini Project-II graded A"] },
+    { "date": "2026-12-06", "hours": 1.0, "mood": "satisfied with improvement", "highlight": "CEED 2026 mock: 63.50/150, 62nd percentile, #160/416. Accuracy 64% - up 11 points from UCEED 2023. Design Awareness and Visual Reasoning both 100%", "studied": ["CEED 2026 mock test", "Section breakdown analysis", "NAT mistake review"] }
   ],
   "weekly": [
     { "weekStart": "2026-11-20", "weekEnd": "2026-11-26", "days": 6, "hours": 18.5, "reflection": "The exam rewards precision and speed together, not just knowledge. Shift from 'attempting what I can' to 'managing time perfectly'.", "focus": ["2-pass MSQ strategy", "Surface/edge counting drills", "Time boxing: 90s MCQ, 2min Numerical"] },
@@ -47,6 +50,11 @@
     "Part A is 80%+ observational - the 'analytical trap' wastes time",
     "MSQ rewards pure visual pattern recognition over calculation",
     "NAT time bleed: 58m for 14 questions with only +8 marks gained",
-    "Attempted more on Mock 2 (51 vs 43) - stamina improving"
+    "Attempted more on Mock 2 (51 vs 43) - stamina improving",
+    "CEED 2026 accuracy 64% vs UCEED 2023 53% - accuracy trending up",
+    "NAT is consistently the weakest section: 3/8 attempted, 0 net marks",
+    "MCQ is the strongest section: 22/26 attempted, +48.5 net marks on CEED 2026",
+    "Medium questions 88% accurate vs hard questions 38% - difficulty gap is the target",
+    "Design Awareness, Visual Reasoning, Pattern Recognition all at 100%"
   ]
 }
